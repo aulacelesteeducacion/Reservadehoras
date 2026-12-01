@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   <title>Aula Celeste — Agendamiento</title>
   <style>
     *,
@@ -605,23 +606,60 @@
       vertical-align: middle;
       margin-right: 6px;
     }
-  </style>
+  /* === Tema Aula Celeste (uniforme con aulaceleste.cl) === */
+:root{
+  --navy-950:#0b1f3f;--navy-900:#102a4f;--navy:#17395f;--navy-700:#1f4a7a;
+  --teal:#1f7f95;--teal-dark:#176a7e;--sky:#54bfd9;--sky-50:#eef8fb;--sky-100:#dff2f7;
+  --gold:#f2c14e;--gold-dark:#e0aa2c;--ink:#1d2f44;--muted:#5b6f83;--lineac:#dbe7ec;
+  --font-h:'Poppins','Inter',system-ui,sans-serif;--font-b:'Inter',system-ui,sans-serif;
+}
+body{font-family:var(--font-b)!important;color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.brand-title,.section-title,.login-head h1{font-family:var(--font-h)!important;color:var(--navy);letter-spacing:-.02em}
+.ac-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--lineac)}
+.ac-header .ac-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ac-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.ac-brand img{width:46px;height:46px;object-fit:contain;mix-blend-mode:normal}
+.ac-brand b{display:block;font-family:var(--font-h);font-weight:700;font-size:18px;color:var(--navy);line-height:1.1}
+.ac-brand small{display:block;margin-top:4px;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.ac-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.ac-nav a{font:600 14px var(--font-b);color:var(--navy);text-decoration:none;padding:9px 13px;border-radius:999px}
+.ac-nav a:hover{background:var(--sky-50);color:var(--teal-dark)}
+.ac-nav a.on{background:var(--sky-50);color:var(--teal-dark)}
+.ac-nav a.new{background:var(--gold);color:var(--navy-950);font-weight:700}
+.ac-nav a.new:hover{background:var(--gold-dark)}
+.ac-nav a.cta{background:var(--navy);color:#fff;padding:10px 18px}
+.ac-nav a.cta:hover{background:var(--navy-700)}
+.ac-hero{background:linear-gradient(135deg,var(--navy-950),var(--navy) 60%,var(--teal));color:#fff;padding:34px 20px 40px;text-align:center}
+.ac-hero h1{color:#fff!important;font-size:clamp(26px,4vw,38px);margin:0}
+.ac-hero p{color:#c9d9e8;margin:8px auto 0;max-width:620px;font-size:15px}
+.ac-footer{background:var(--navy-950);color:#aebfd1;padding:30px 20px;text-align:center;font-size:13px;line-height:1.7}
+.ac-footer a{color:#aebfd1;margin:0 10px;text-decoration:none}.ac-footer a:hover{color:#fff}
+.ac-footer img{width:40px;height:40px;object-fit:contain;border-radius:10px;background:#fff;padding:3px;display:block;margin:0 auto 10px}
+@media(max-width:760px){.ac-nav a{padding:8px 10px;font-size:13px}.ac-brand small{display:none}}
+
+:root{--bg:#f5f9fb;--surface:#fff;--surface2:#eef8fb;--border:#dbe7ec;--text:#1d2f44;--text-secondary:#5b6f83;--accent:#17395f;--accent-hover:#1f4a7a;--accent-bg:#eef8fb;--accent-text:#176a7e;--yellow:#f2c14e;--yellow-bg:#fff8e3;--radius:18px}
+.card{border-radius:18px!important;box-shadow:0 12px 34px rgba(16,42,79,.08)!important}
+.btn-primary,button.btn-primary{background:var(--gold)!important;color:var(--navy-950)!important;border-radius:999px!important;font-family:var(--font-b)!important;font-weight:700!important;box-shadow:0 8px 22px rgba(242,193,78,.28)}
+.btn-primary:hover{background:#f6cd6a!important}
+.tabs{border-radius:999px!important}.tab{border-radius:999px!important;font-family:var(--font-b)!important}
+.tab.active{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
+footer{display:none}
+</style>
 </head>
 
 <body>
 
-  <!-- Header con identidad visual -->
-  <div class="site-header">
-    <div class="header-inner">
-      <img src="logo.webp" alt="Aula Celeste" class="header-logo" />
-      <div class="header-text">
-        <h1 style="color:#244c66;text-shadow:none">Aula Celeste</h1>
-        <p>Tu apoyo en educación</p>
-      </div>
-    </div>
-    <p style="color:#526b78;font-size:13px;margin-top:10px;">Sistema de agendamientos para el portafolio
-      docente 2026</p>
-  </div>
+  <header class="ac-header"><div class="ac-in">
+  <a class="ac-brand" href="https://aulaceleste.cl/"><img src="logo.webp" alt="Aula Celeste"><span><b>Aula Celeste</b><small>Educación que acompaña</small></span></a>
+  <nav class="ac-nav" aria-label="Navegación principal">
+    <a href="https://aulaceleste.cl/#servicios">Servicios</a>
+    <a href="https://aulaceleste.cl/ecep.html">Preparación ECEP</a>
+    <a href="https://aulaceleste.cl/recursos.html">Recursos</a>
+    <a class="new" href="https://aulaceleste.cl/reservas.html">Cupos 2027</a>
+    <a  href="https://aulacelesteeducacion.github.io/portaldocente/">Portal Docente</a>
+    <a class="on" href="https://aulacelesteeducacion.github.io/Reservadehoras/">Agendar hora</a>
+  </nav></div></header>
+<section class="ac-hero"><h1>Agenda tu hora de asesoría</h1><p>Sistema de agendamiento para el portafolio docente 2026</p></section>
 
   <div class="container">
     <div class="card">
@@ -703,10 +741,11 @@
     </div>
   </div>
 
-  <footer>
-    <img src="logo.webp" alt="Logo" />
-    Aula Celeste &mdash; Tu apoyo en educación
-  </footer>
+  <footer class="ac-footer"><img src="logo.webp" alt="">
+  <div><a href="https://aulaceleste.cl/">aulaceleste.cl</a><a href="https://wa.me/56930166077">WhatsApp</a><a href="https://www.instagram.com/aula.celeste/">Instagram</a><a href="mailto:aulaceleste.educacion@gmail.com">Contacto</a></div>
+  <div>© Aula Celeste · Servicio independiente, sin vinculación con el CPEIP ni con el Ministerio de Educación.</div>
+</footer>
+
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
