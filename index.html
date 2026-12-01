@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-  <title>Aula Celeste — Agendamiento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<title>Aula Celeste — Agendamiento</title>
   <style>
     *,
     *::before,
@@ -606,61 +606,136 @@
       vertical-align: middle;
       margin-right: 6px;
     }
-  /* === Tema Aula Celeste (uniforme con aulaceleste.cl) === */
-:root{
-  --navy-950:#0b1f3f;--navy-900:#102a4f;--navy:#17395f;--navy-700:#1f4a7a;
-  --teal:#1f7f95;--teal-dark:#176a7e;--sky:#54bfd9;--sky-50:#eef8fb;--sky-100:#dff2f7;
-  --gold:#f2c14e;--gold-dark:#e0aa2c;--ink:#1d2f44;--muted:#5b6f83;--lineac:#dbe7ec;
-  --font-h:'Poppins','Inter',system-ui,sans-serif;--font-b:'Inter',system-ui,sans-serif;
-}
-body{font-family:var(--font-b)!important;color:var(--ink);-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4,.brand-title,.section-title,.login-head h1{font-family:var(--font-h)!important;color:var(--navy);letter-spacing:-.02em}
-.ac-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--lineac)}
-.ac-header .ac-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.ac-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.ac-brand img{width:46px;height:46px;object-fit:contain;mix-blend-mode:normal}
-.ac-brand b{display:block;font-family:var(--font-h);font-weight:700;font-size:18px;color:var(--navy);line-height:1.1}
-.ac-brand small{display:block;margin-top:4px;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.ac-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.ac-nav a{font:600 14px var(--font-b);color:var(--navy);text-decoration:none;padding:9px 13px;border-radius:999px}
+  :root{--navy-950:#0b1f3f;--navy-900:#102a4f;--navy:#17395f;--navy-700:#1f4a7a;--teal:#1f7f95;--teal-dark:#176a7e;--sky:#54bfd9;--sky-50:#eef8fb;--sky-100:#dff2f7;--gold:#f2c14e;--gold-dark:#e0aa2c;--mint:#eaf6f0;--ink:#1d2f44;--muted:#5b6f83;--lineac:#dbe7ec;--canvas:#f5f9fb;--sh-sm:0 4px 14px rgba(16,42,79,.06);--sh:0 16px 40px rgba(16,42,79,.10);--font:Inter,ui-sans-serif,system-ui,sans-serif;--font-h:Poppins,Inter,ui-sans-serif,system-ui,sans-serif}
+.ac-top,.ac-top *{box-sizing:border-box}
+.ac-top a{text-decoration:none}
+.ac-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 22px;border:1.5px solid transparent;border-radius:999px;font-weight:700;font-size:14px;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s,color .18s}
+.ac-btn:hover{transform:translateY(-2px)}
+.ac-btn .icon{font-size:17px}
+.ac-btn-gold{background:var(--gold);color:var(--navy-950);box-shadow:0 8px 22px rgba(242,193,78,.28)}
+.ac-btn-gold:hover{background:#f6cd6a;box-shadow:0 12px 28px rgba(242,193,78,.38)}
+.ac-btn-navy{background:var(--navy);color:#fff;box-shadow:0 8px 20px rgba(23,57,95,.18)}
+.ac-btn-navy:hover{background:var(--navy-700);box-shadow:0 12px 26px rgba(23,57,95,.26)}
+.ac-btn-teal{background:var(--teal);color:#fff}
+.ac-btn-teal:hover{background:var(--teal-dark)}
+.ac-btn-line{background:#fff;color:var(--navy);border-color:var(--lineac)}
+.ac-btn-line:hover{border-color:var(--sky);box-shadow:var(--sh-sm)}
+.ac-btn-ghost-light{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.35)}
+.ac-btn-ghost-light:hover{background:rgba(255,255,255,.16)}
+.ac-utility{background:var(--navy-950);color:#c9d9e8;font-size:13px}
+.ac-utility .ac-container{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px}
+.ac-utility-left,.ac-utility-right{display:flex;align-items:center;gap:20px}
+.ac-utility a{display:inline-flex;align-items:center;gap:7px;color:#c9d9e8;text-decoration:none;font-weight:500}
+.ac-utility a:hover{color:#fff}
+.ac-utility .icon{font-size:15px}
+.ac-utility .wa-ic{width:15px;height:15px;fill:#4fd27b;stroke:none}
+
+/* ---- cabecera ---- */
+.ac-site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--lineac);transition:box-shadow .2s}
+.ac-site-header.scrolled{box-shadow:0 8px 24px rgba(16,42,79,.08)}
+.ac-header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.ac-brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.ac-brand img{width:46px;height:46px;object-fit:contain}
+.ac-brand-mark{display:none;width:46px;height:46px;border-radius:14px;background:var(--sky-100);color:var(--navy);font-weight:800;align-items:center;justify-content:center;font-size:21px}
+.ac-brand-title{display:block;font-family:var(--font-h);font-weight:700;font-size:18px;color:var(--navy);line-height:1.1;letter-spacing:-.02em}
+.ac-brand-sub{display:block;margin-top:4px;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.ac-nav{display:flex;align-items:center;gap:6px}
+.ac-nav a{padding:9px 13px;border-radius:999px;font-size:14px;font-weight:600;color:#3d546b;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
 .ac-nav a:hover{background:var(--sky-50);color:var(--teal-dark)}
+.ac-nav a[aria-current="page"]{color:var(--teal-dark);background:var(--sky-50)}
+.ac-nav .ac-nav-portal{margin-left:6px;border:1.5px solid var(--lineac);color:var(--navy)}
+.ac-nav .ac-nav-new{background:var(--gold);color:var(--navy-950);font-weight:700}
+.ac-nav .ac-nav-new:hover{background:var(--gold-dark);color:var(--navy-950)}
+.ac-promo-bar{background:var(--navy);color:#fff;text-align:center;padding:9px 16px;font-size:14px;font-weight:600}
+.ac-promo-bar a{color:var(--gold);text-decoration:underline;margin-left:6px;white-space:nowrap}
+.ac-nav .ac-nav-cta{margin-left:4px;background:var(--navy);color:#fff;padding:11px 20px;box-shadow:0 6px 16px rgba(23,57,95,.2)}
+.ac-nav .ac-nav-cta:hover{background:var(--navy-700);color:#fff}
+.ac-nav-toggle{display:none;width:44px;height:44px;border:1px solid var(--lineac);border-radius:12px;background:#fff;color:var(--navy);cursor:pointer;align-items:center;justify-content:center}
+.ac-nav-toggle .icon{font-size:22px}
+
+/* ---- secciones ---- */
+.section{padding:92px 0}
+.section-soft{background:var(--canvas)}
+.section-sky{overflow:hidden;background:linear-gradient(180deg,var(--sky-50),#fff)}
+.ac-hero{position:relative;overflow:hidden;color:#fff;padding:84px 0 128px;background:radial-gradient(820px 520px at 88% -8%,rgba(84,191,217,.30),transparent 62%),radial-gradient(560px 380px at -6% 108%,rgba(242,193,78,.16),transparent 60%),linear-gradient(158deg,#0b1f3f 0%,#17395f 100%)}
+.ac-hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 30%,#000 0%,transparent 70%);pointer-events:none}
+.ac-hero-grid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+.ac-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 15px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.07);color:#cfe9f2;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.ac-eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(242,193,78,.2)}
+.ac-hero h1{color:#fff;font-size:clamp(40px,5.4vw,68px);line-height:1.04;letter-spacing:-.035em;margin:24px 0 22px;max-width:700px}
+.ac-hero h1 em{font-style:normal;color:#86dcee;}
+.ac-hero-copy{max-width:600px;color:#c3d6e6;font-size:18px;line-height:1.7;margin-bottom:32px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.ac-hero-trust{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:30px;padding:0;list-style:none;color:#b9cde0;font-size:13.5px;font-weight:600}
+.ac-hero-trust li{display:inline-flex;align-items:center;gap:8px}
+.ac-hero-trust .icon{color:var(--gold);font-size:17px}
+.ac-footer{background:var(--navy-950);color:#aebfd1;padding:64px 0 26px}
+.ac-footer-grid{display:grid;grid-template-columns:1.4fr .8fr .9fr 1fr;gap:40px;padding-bottom:40px}
+.ac-footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:#fff;font-family:var(--font-h);font-size:22px;font-weight:700}
+.ac-footer-brand img{width:44px;height:44px;object-fit:contain;border-radius:10px;background:#fff;padding:3px}
+.ac-footer p{max-width:340px;font-size:14px;line-height:1.7}
+.ac-footer h4{margin:0 0 16px;color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.ac-footer a{display:flex;align-items:center;gap:9px;margin:10px 0;color:#aebfd1;font-size:14.5px;text-decoration:none}
+.ac-footer a:hover{color:#fff}
+.ac-footer .icon,.ac-footer a svg{width:17px;height:17px;font-size:17px}
+.ac-footer .wa-ic{fill:#4fd27b;stroke:none}
+.ac-footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);color:#8ea3b8;font-size:12.5px;line-height:1.6}
+.ac-footer-bottom span:last-child{max-width:640px}
+.ac-hero{padding:56px 0 120px;text-align:center}
+.ac-hero .ac-container{position:relative}
+.ac-hero h1{font-size:clamp(34px,5vw,56px);line-height:1.06;letter-spacing:-.035em;margin:22px auto 16px;max-width:760px;color:#fff;font-family:var(--font-h)}
+.ac-hero h1 em{font-style:normal;color:#86dcee}
+.ac-hero p.lead{max-width:640px;margin:0 auto;color:#c3d6e6;font-size:17px;line-height:1.7}
+.ac-hero-trust{justify-content:center;margin:24px 0 0}
+.ac-hero-trust li:before{content:"✓";color:var(--gold);font-weight:800;margin-right:8px}
+.ac-footer{margin-top:60px;font-family:var(--font);text-align:left;font-size:inherit;padding:64px 0 26px;color:#aebfd1}
+.ac-footer h4{font-family:var(--font-h)}
+.ac-footer .ac-container{width:min(1180px,calc(100% - 44px));margin-inline:auto}
+.ac-footer-grid>*{min-width:0}
+.ac-pull{position:relative;z-index:2;margin-top:-72px}
 .ac-nav a.on{background:var(--sky-50);color:var(--teal-dark)}
-.ac-nav a.new{background:var(--gold);color:var(--navy-950);font-weight:700}
-.ac-nav a.new:hover{background:var(--gold-dark)}
-.ac-nav a.cta{background:var(--navy);color:#fff;padding:10px 18px}
-.ac-nav a.cta:hover{background:var(--navy-700)}
-.ac-hero{background:linear-gradient(135deg,var(--navy-950),var(--navy) 60%,var(--teal));color:#fff;padding:34px 20px 40px;text-align:center}
-.ac-hero h1{color:#fff!important;font-size:clamp(26px,4vw,38px);margin:0}
-.ac-hero p{color:#c9d9e8;margin:8px auto 0;max-width:620px;font-size:15px}
-.ac-footer{background:var(--navy-950);color:#aebfd1;padding:30px 20px;text-align:center;font-size:13px;line-height:1.7}
-.ac-footer a{color:#aebfd1;margin:0 10px;text-decoration:none}.ac-footer a:hover{color:#fff}
-.ac-footer img{width:40px;height:40px;object-fit:contain;border-radius:10px;background:#fff;padding:3px;display:block;margin:0 auto 10px}
-@media(max-width:760px){.ac-nav a{padding:8px 10px;font-size:13px}.ac-brand small{display:none}}
+.ac-header-inner{height:76px}
+@media(max-width:1060px){.ac-nav a{padding:9px 10px;font-size:13.5px}.ac-footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.ac-nav a.ac-opt{display:none}.ac-brand-sub{display:none}.ac-utility .ac-hide-sm{display:none}.ac-hero{padding:44px 0 104px}}
+@media(max-width:560px){.ac-footer-grid{grid-template-columns:1fr;gap:28px}.ac-container{width:min(100% - 32px,640px)}}
+
+@media(max-width:900px){.ac-header-inner{height:auto!important;flex-wrap:wrap;padding:10px 0;gap:10px}.ac-nav{width:100%;flex-wrap:wrap;justify-content:center;gap:6px}}
+
+.ac-container{width:min(1180px,calc(100% - 44px));margin-inline:auto}
 
 :root{--bg:#f5f9fb;--surface:#fff;--surface2:#eef8fb;--border:#dbe7ec;--text:#1d2f44;--text-secondary:#5b6f83;--accent:#17395f;--accent-hover:#1f4a7a;--accent-bg:#eef8fb;--accent-text:#176a7e;--yellow:#f2c14e;--yellow-bg:#fff8e3;--radius:18px}
-.card{border-radius:18px!important;box-shadow:0 12px 34px rgba(16,42,79,.08)!important}
-.btn-primary,button.btn-primary{background:var(--gold)!important;color:var(--navy-950)!important;border-radius:999px!important;font-family:var(--font-b)!important;font-weight:700!important;box-shadow:0 8px 22px rgba(242,193,78,.28)}
+body{padding-bottom:0!important}
+h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
+.container{padding-top:0!important}
+.card{border-radius:18px!important;box-shadow:0 16px 40px rgba(16,42,79,.10)!important}
+.btn-primary,button.btn-primary{background:#f2c14e!important;color:#0b1f3f!important;border-radius:999px!important;font-weight:700!important;box-shadow:0 8px 22px rgba(242,193,78,.28)}
 .btn-primary:hover{background:#f6cd6a!important}
-.tabs{border-radius:999px!important}.tab{border-radius:999px!important;font-family:var(--font-b)!important}
-.tab.active{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
-footer{display:none}
+.tabs{border-radius:999px!important}.tab{border-radius:999px!important}
+.tab.active{background:#17395f!important;border-color:#17395f!important;color:#fff!important}
 </style>
 </head>
 
 <body>
 
-  <header class="ac-header"><div class="ac-in">
-  <a class="ac-brand" href="https://aulaceleste.cl/"><img src="logo.webp" alt="Aula Celeste"><span><b>Aula Celeste</b><small>Educación que acompaña</small></span></a>
-  <nav class="ac-nav" aria-label="Navegación principal">
-    <a href="https://aulaceleste.cl/#servicios">Servicios</a>
-    <a href="https://aulaceleste.cl/ecep.html">Preparación ECEP</a>
-    <a href="https://aulaceleste.cl/recursos.html">Recursos</a>
-    <a class="new" href="https://aulaceleste.cl/reservas.html">Cupos 2027</a>
-    <a  href="https://aulacelesteeducacion.github.io/portaldocente/">Portal Docente</a>
-    <a class="on" href="https://aulacelesteeducacion.github.io/Reservadehoras/">Agendar hora</a>
-  </nav></div></header>
-<section class="ac-hero"><h1>Agenda tu hora de asesoría</h1><p>Sistema de agendamiento para el portafolio docente 2026</p></section>
+  <div class="ac-top">
+<div class="ac-utility"><div class="ac-container">
+ <div class="ac-utility-left"><a href="https://wa.me/56930166077" target="_blank" rel="noopener">+56 9 3016 6077</a><a class="ac-hide-sm" href="mailto:aulaceleste.educacion@gmail.com">aulaceleste.educacion@gmail.com</a></div>
+ <div class="ac-utility-right"><a href="https://www.tiktok.com/@aulaceleste.educacion" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/aula.celeste/" target="_blank" rel="noopener">Instagram</a></div>
+</div></div>
+<div class="ac-promo-bar">Estamos abriendo la reserva de cupos de acompañamiento 2027.<a href="https://aulaceleste.cl/reservas.html">Reserva tu cupo →</a></div>
+<header class="ac-site-header"><div class="ac-container ac-header-inner">
+ <a class="ac-brand" href="https://aulaceleste.cl/" aria-label="Aula Celeste, inicio"><img src="logo.webp" alt="Logo Aula Celeste"><span><span class="ac-brand-title">Aula Celeste</span><span class="ac-brand-sub">Educación que acompaña</span></span></a>
+ <nav class="ac-nav" aria-label="Navegación principal">
+  <a class="ac-opt" href="https://aulaceleste.cl/#servicios">Servicios</a>
+  <a class="ac-opt" href="https://aulaceleste.cl/ecep.html">Preparación ECEP</a>
+  <a class="ac-opt" href="https://aulaceleste.cl/recursos.html">Recursos</a>
+  <a class="ac-nav-new" href="https://aulaceleste.cl/reservas.html">Cupos 2027</a>
+  <a class="ac-nav-portal" href="https://aulacelesteeducacion.github.io/portaldocente/">Portal Docente</a>
+  <a class="ac-nav-cta" href="https://aulacelesteeducacion.github.io/Reservadehoras/">Agendar asesoría</a>
+ </nav>
+</div></header><section class="ac-hero"><div class="ac-container"><span class="ac-eyebrow"><i></i>Asesoría portafolio docente</span><h1>Agenda tu <em>hora de asesoría</em></h1><p class="lead">Elige un bloque disponible y deja tus datos. Te contactaremos por WhatsApp para confirmar.</p><ul class="ac-hero-trust"><li>Atención por Google Meet</li><li>Sin costo por agendar</li><li>Servicio independiente y transparente</li></ul></div></section></div>
 
+  <div class="ac-pull">
   <div class="container">
     <div class="card">
       <div class="tabs">
@@ -741,11 +816,16 @@ footer{display:none}
     </div>
   </div>
 
-  <footer class="ac-footer"><img src="logo.webp" alt="">
-  <div><a href="https://aulaceleste.cl/">aulaceleste.cl</a><a href="https://wa.me/56930166077">WhatsApp</a><a href="https://www.instagram.com/aula.celeste/">Instagram</a><a href="mailto:aulaceleste.educacion@gmail.com">Contacto</a></div>
-  <div>© Aula Celeste · Servicio independiente, sin vinculación con el CPEIP ni con el Ministerio de Educación.</div>
-</footer>
-
+  </div>
+<footer class="ac-footer"><div class="ac-container">
+ <div class="ac-footer-grid">
+  <div><div class="ac-footer-brand"><img src="logo.webp" alt="">Aula Celeste</div><p>Recursos, asesorías y formación para docentes y comunidades escolares. Un espacio para aprender, compartir y avanzar.</p></div>
+  <div><h4>Explora</h4><a href="https://aulaceleste.cl/#servicios">Servicios</a><a href="https://aulaceleste.cl/ecep.html">Preparación ECEP</a><a href="https://aulaceleste.cl/recursos.html">Recursos gratuitos</a><a href="https://aulaceleste.cl/reservas.html">Reserva de cupos 2027</a><a href="https://aulaceleste.cl/simulador-tramos.html">Simulador de tramos</a></div>
+  <div><h4>Accesos</h4><a href="https://aulacelesteeducacion.github.io/Reservadehoras/">Agendar asesoría</a><a href="https://aulacelesteeducacion.github.io/portaldocente/">Portal Docente</a><a href="https://aulaceleste.cl/ensayos.html">Sistema de ensayos ECEP</a><a href="https://aulaceleste.cl/privacidad.html">Política de privacidad</a></div>
+  <div><h4>Contacto</h4><a href="https://wa.me/56930166077" target="_blank" rel="noopener">+56 9 3016 6077</a><a href="mailto:aulaceleste.educacion@gmail.com">aulaceleste.educacion@gmail.com</a><a href="https://www.tiktok.com/@aulaceleste.educacion" target="_blank" rel="noopener">TikTok · @aulaceleste.educacion</a><a href="https://www.instagram.com/aula.celeste/" target="_blank" rel="noopener">Instagram · @aula.celeste</a></div>
+ </div>
+ <div class="ac-footer-bottom"><span>© 2026 Aula Celeste</span><span>Servicio independiente, sin vinculación con el CPEIP ni con el Ministerio de Educación. La asesoría no garantiza resultados en evaluaciones oficiales.</span></div>
+</div></footer>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
