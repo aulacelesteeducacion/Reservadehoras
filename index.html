@@ -715,6 +715,60 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
 .tabs{border-radius:999px!important}.tab{border-radius:999px!important}
 .tab.active{background:#17395f!important;border-color:#17395f!important;color:#fff!important}
 </style>
+<style id="acx-css">
+.acx{position:relative;display:flex;align-items:center;gap:6px;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+.acx,.acx *{box-sizing:border-box}
+.acx a{text-decoration:none}
+.acx-list{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+.acx-item{position:relative;margin:0;padding:0}
+.acx-link{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;font:600 14.5px/1.1 Inter,ui-sans-serif,system-ui,sans-serif;color:#2f4a63;padding:11px 14px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .15s,color .15s}
+.acx-link:hover,.acx-item.open>.acx-link{background:#eaf6fa;color:#17606f}
+.acx-link[aria-current="page"],.acx-item.is-active>.acx-link{color:#17606f;background:#eaf6fa}
+.acx-caret{width:10px;height:10px;flex:none;transition:transform .15s}
+.acx-item.open>.acx-link .acx-caret{transform:rotate(180deg)}
+.acx-menu{position:absolute;left:0;top:calc(100% + 6px);min-width:290px;background:#fff;border:1px solid #dbe7ec;border-radius:16px;box-shadow:0 18px 44px rgba(11,31,63,.16);padding:8px;display:none;z-index:1000}
+.acx-menu:before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}
+.acx-item.open>.acx-menu{display:block}
+.acx-menu a{display:block;padding:11px 14px;border-radius:12px;color:#17395f;font-weight:600;font-size:14.5px;line-height:1.3}
+.acx-menu a small{display:block;margin-top:3px;font-weight:500;font-size:12.5px;line-height:1.35;color:#5b6f83}
+.acx-menu a:hover,.acx-menu a[aria-current="page"]{background:#eef8fb;color:#17606f}
+.acx-tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#fdeab0;color:#7a5200;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:1px}
+.acx-link.acx-gold,.acx-link.acx-gold[aria-current="page"]{background:#f2c14e;color:#0b1f3f!important;font-weight:700}
+.acx-link.acx-gold:hover{background:#e5b13a!important;color:#0b1f3f!important}
+.acx-end{display:flex;align-items:center;gap:8px;margin-left:12px;padding-left:14px;border-left:1px solid #dbe7ec}
+.acx-end .acx-link{padding:10px 17px}
+.acx-outline{border:1.5px solid #17395f;color:#17395f}
+.acx-outline:hover,.acx-outline[aria-current="page"]{background:#17395f!important;color:#fff!important}
+.acx-cta{background:#17395f;color:#fff!important;box-shadow:0 6px 16px rgba(23,57,95,.2)}
+.acx-cta:hover,.acx-cta[aria-current="page"]{background:#1f4a7a!important;color:#fff!important}
+.acx-admin{padding:9px 13px!important;font-size:13px;color:#4b6075;border:1.5px dashed #b8cad3;gap:6px}
+.acx-admin svg{width:13px;height:13px;flex:none}
+.acx-admin:hover{background:#f2f6f8!important;color:#17395f}
+.acx-burger{display:none;appearance:none;-webkit-appearance:none;align-items:center;gap:8px;border:1.5px solid #17395f;background:#fff;color:#17395f;border-radius:999px;padding:9px 14px;font:700 14px/1 Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer}
+.acx-burger svg{width:18px;height:18px}
+.acx-burger:hover{background:#17395f;color:#fff}
+@media (hover:hover) and (min-width:1241px){
+ .acx-has:hover>.acx-menu{display:block}
+ .acx-has:hover>.acx-link{background:#eaf6fa;color:#17606f}
+ .acx-has:hover>.acx-link .acx-caret{transform:rotate(180deg)}
+}
+@media (max-width:1240px){
+ .acx-burger{display:inline-flex}
+ .acx-list{display:none;position:absolute;right:0;top:calc(100% + 12px);width:min(94vw,390px);flex-direction:column;align-items:stretch;gap:2px;background:#fff;border:1px solid #dbe7ec;border-radius:18px;box-shadow:0 22px 50px rgba(11,31,63,.2);padding:10px;max-height:calc(100vh - 120px);overflow:auto;z-index:1000}
+ .acx.open .acx-list{display:flex}
+ .acx-item{width:100%}
+ .acx-link{width:100%;justify-content:space-between;padding:14px 14px;border-radius:12px;font-size:15.5px}
+ .acx-menu{position:static;display:none;min-width:0;border:0;box-shadow:none;padding:0 0 6px 10px;border-radius:0}
+ .acx-menu:before{display:none}
+ .acx-item.open>.acx-menu{display:block}
+ .acx-gold{text-align:center;justify-content:center!important}
+ .acx-end{flex-direction:column;align-items:stretch;gap:8px;margin:8px 0 0;padding:12px 0 0;border-left:0;border-top:1px solid #dbe7ec}
+ .acx-end .acx-link{justify-content:center;padding:13px 16px}
+}
+@media (max-width:480px){.acx-burger span{display:none}.acx-burger{padding:10px 12px}}
+.nav-toggle{display:none!important}
+.site-header .header-inner,.ac-header-inner{flex-wrap:nowrap!important;height:76px!important;padding-top:0!important;padding-bottom:0!important}
+</style>
 </head>
 
 <body>
@@ -727,15 +781,7 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
 <div class="ac-promo-bar">Estamos abriendo la reserva de cupos de acompañamiento 2027.<a href="https://aulaceleste.cl/reservas.html">Reserva tu cupo →</a></div>
 <header class="ac-site-header"><div class="ac-container ac-header-inner">
  <a class="ac-brand" href="https://aulaceleste.cl/" aria-label="Aula Celeste, inicio"><img src="logo.webp" alt="Logo Aula Celeste"><span><span class="ac-brand-title">Aula Celeste</span><span class="ac-brand-sub">Educación que acompaña</span></span></a>
- <nav class="ac-nav" aria-label="Navegación principal">
-  <a class="ac-opt" href="https://aulaceleste.cl/#servicios">Servicios</a>
-  <a class="ac-opt" href="https://aulaceleste.cl/ecep.html">Preparación ECEP</a>
-  <a class="ac-opt" href="https://aulaceleste.cl/recursos.html">Recursos</a>
-  <a class="ac-nav-sim" href="https://aulaceleste.cl/simulador-tramos.html">Simulador</a>
-  <a class="ac-nav-new" href="https://aulaceleste.cl/reservas.html">Cupos 2027</a>
-  <a class="ac-nav-portal" href="https://aulaceleste.cl/portal/">Portal Docente</a>
-  <a class="ac-nav-cta" href="https://aulaceleste.cl/agenda/">Agendar asesoría</a>
- </nav>
+ <!--acx--><nav class="acx" aria-label="Navegación principal"><button type="button" class="acx-burger" aria-expanded="false" aria-label="Abrir o cerrar el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span></button><ul class="acx-list"><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Servicios<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/#servicios">Asesoría de portafolio<small>Acompañamiento personalizado en tu evaluación docente</small></a><a href="https://aulaceleste.cl/#capacitaciones">Capacitaciones y formación<small>Talleres para docentes y establecimientos</small></a><a href="https://aulaceleste.cl/#historia">Quiénes somos<small>Trayectoria y forma de trabajo</small></a><a href="https://aulaceleste.cl/#solicitar">Escríbenos<small>Cuéntanos qué necesitas</small></a></div></li><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Preparación ECEP<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/ecep.html">Guía de preparación<small>Cómo prepararte paso a paso</small></a><a href="https://aulaceleste.cl/ensayos.html">Ensayos interactivos<small>Practica con preguntas tipo ECEP</small></a></div></li><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Recursos<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/recursos.html">Biblioteca de guías<small>Guías gratuitas en PDF y fuentes oficiales</small></a><a href="https://aulaceleste.cl/simulador-tramos.html">Simulador de tramos <span class="acx-tag">Gratis</span><small>Calcula tu posible tramo sin dar datos</small></a><a href="https://aulaceleste.cl/guia-tramos.html">Guía de tramos<small>Reconocimiento profesional explicado simple</small></a></div></li><li class="acx-item"><a class="acx-link acx-gold" href="https://aulaceleste.cl/reservas.html">Cupos 2027</a></li><li class="acx-item acx-end"><a class="acx-link acx-outline" href="https://aulaceleste.cl/portal/">Portal Docente</a><a class="acx-link acx-cta" href="https://aulaceleste.cl/agenda/" aria-current="page">Agendar asesoría</a><a class="acx-link acx-admin" href="#" rel="nofollow" title="Panel de administración" onclick="var t=document.querySelectorAll('.tab')[1];if(t){t.click();var c=document.querySelector('.ac-pull');if(c)c.scrollIntoView({behavior:'smooth'});}return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Admin</a></li></ul></nav><!--/acx-->
 </div></header><section class="ac-hero"><div class="ac-container"><span class="ac-eyebrow"><i></i>Asesoría portafolio docente</span><h1>Agenda tu <em>hora de asesoría</em></h1><p class="lead">Elige un bloque disponible y deja tus datos. Te contactaremos por WhatsApp para confirmar.</p><ul class="ac-hero-trust"><li>Atención por Google Meet</li><li>Sin costo por agendar</li><li>Servicio independiente y transparente</li></ul></div></section></div>
 
   <div class="ac-pull">
@@ -1788,6 +1834,20 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
 
     renderBloques();
   </script>
+<script id="acx-js">(function(){
+if(window.__acx)return;window.__acx=1;
+function closeAll(root,except){var items=(root||document).querySelectorAll('.acx-item.open');for(var i=0;i<items.length;i++){if(items[i]!==except){items[i].classList.remove('open');var b=items[i].querySelector('.acx-toggle');if(b)b.setAttribute('aria-expanded','false');}}}
+document.addEventListener('click',function(e){
+var nav=e.target.closest('.acx');
+var burger=e.target.closest('.acx-burger');
+if(burger){var open=nav.classList.toggle('open');burger.setAttribute('aria-expanded',open?'true':'false');if(!open)closeAll(nav);return;}
+var t=e.target.closest('.acx-toggle');
+if(t){var li=t.parentNode,was=li.classList.contains('open');closeAll(nav,li);li.classList.toggle('open',!was);t.setAttribute('aria-expanded',!was?'true':'false');return;}
+if(nav&&e.target.closest('a')){nav.classList.remove('open');closeAll(nav);var bb=nav.querySelector('.acx-burger');if(bb)bb.setAttribute('aria-expanded','false');return;}
+if(!nav){var all=document.querySelectorAll('.acx');for(var k=0;k<all.length;k++){all[k].classList.remove('open');closeAll(all[k]);var b2=all[k].querySelector('.acx-burger');if(b2)b2.setAttribute('aria-expanded','false');}}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var all=document.querySelectorAll('.acx');for(var k=0;k<all.length;k++){all[k].classList.remove('open');closeAll(all[k]);}}});
+})();</script>
 </body>
 
 </html>
