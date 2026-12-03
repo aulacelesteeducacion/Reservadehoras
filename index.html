@@ -828,16 +828,15 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
           <div class="login-box">
             <img src="logo.webp" alt="Logo" class="login-logo"  decoding="async"/>
             <h3>Acceso de supervisión</h3>
-            <p>Ingresa el correo y la contraseña de tu cuenta administrativa de Agenda para gestionar los agendamientos.</p>
-            <div class="field-wrap">
-              <input type="email" id="email-input" placeholder="Correo electrónico" autocomplete="username" />
-            </div>
-
-            <div class="field-wrap">
-              <input type="password" id="pwd-input" placeholder="Contraseña" autocomplete="current-password"
-                onkeydown="if(event.key === 'Enter') verificarPwd()" />
-            </div>
-            <button class="btn-primary" onclick="verificarPwd()">🔐 Ingresar</button>
+            <p>Ingresa tu clave de administración de Agenda.</p>
+            <form id="agenda-admin-form">
+              <input type="hidden" name="username" autocomplete="username" value="aulaceleste.educacion@gmail.com" />
+              <div class="field-wrap">
+                <label for="pwd-input">Clave de administración</label>
+                <input type="password" id="pwd-input" autocomplete="current-password" required />
+              </div>
+              <button id="agenda-admin-submit" class="btn-primary" type="submit" disabled>🔐 Ingresar</button>
+            </form>
           </div>
         </div>
         <div id="admin-panel" style="display:none">
@@ -1689,39 +1688,32 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
       }
     };
 
+    // The institutional email is public; only Firebase validates the private password.
+    const AGENDA_ADMIN_EMAIL = "aulaceleste.educacion@gmail.com";
+    const adminForm = document.getElementById("agenda-admin-form");
+    const adminSubmit = document.getElementById("agenda-admin-submit");
     window.verificarPwd = async () => {
-      const email = document
-        .getElementById("email-input")
-        .value
-        .trim();
-
-      const password = document
-        .getElementById("pwd-input")
-        .value;
-
-      if (!email || !password) {
-        mostrarMsg(
-          "msg-login",
-          "error",
-          "Ingresa el correo y la contraseña."
-        );
-        return;
-      }
-
+      if (adminSubmit.disabled) return;
+      const input = document.getElementById("pwd-input");
+      const password = input.value;
+      if (!password) return;
+      adminSubmit.disabled = true;
+      input.value = "";
       try {
-        await signInWithEmailAndPassword(auth, email, password);
+        await signInWithEmailAndPassword(auth, AGENDA_ADMIN_EMAIL, password);
       } catch (error) {
-        console.error("Error de autenticación:", error.code);
-
-        document.getElementById("pwd-input").value = "";
-
-        mostrarMsg(
-          "msg-login",
-          "error",
-          "No fue posible iniciar sesión. Revisa tus credenciales."
-        );
+        mostrarMsg("msg-login", "error", error.code === "auth/too-many-requests" ?
+          "Demasiados intentos. Inténtalo más tarde." :
+          "No fue posible iniciar sesión. Revisa tu clave.");
+      } finally {
+        adminSubmit.disabled = false;
       }
     };
+    adminForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      window.verificarPwd();
+    });
+    adminSubmit.disabled = false;
 
     window.cerrarSesion = async () => {
       try {
@@ -1804,10 +1796,6 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
 
         login.style.display = "none";
         panel.style.display = "block";
-
-        document.getElementById(
-          "email-input"
-        ).value = "";
 
         document.getElementById(
           "pwd-input"
