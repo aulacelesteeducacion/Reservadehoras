@@ -1,0 +1,27 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const html=fs.readFileSync('index.html','utf8');
+const header=html.match(/<header class="ac-site-header">[\s\S]*?<\/header>/)[0];
+const footer=html.match(/<footer class="ac-footer">[\s\S]*?<\/footer>/)[0];
+assert.ok(!header.includes('acx-link acx-admin'));
+assert.ok(!html.includes("switchTab('admin'"));
+assert.equal((html.match(/href="#supervisar"/g)||[]).length,1);
+assert.ok(footer.includes('class="footer-admin-entry" href="#supervisar"'));
+assert.ok(html.includes('id="view-docente" class="view active"'));
+assert.ok(html.includes('id="view-admin" class="view"'));
+assert.ok(html.includes('signInWithEmailAndPassword(auth, email, password)'));
+assert.ok(html.includes('tokenResult.claims.admin === true'));
+const script=html.match(/<script id="agenda-private-navigation">([\s\S]*?)<\/script>/)[1];
+const element=()=>({active:false,classList:{toggle(key,value){this.owner.active=value;}},focus(){},scrollIntoView(){},addEventListener(){}});
+const elements=Object.fromEntries(['agenda-view-heading','view-docente','view-admin'].map(id=>[id,element()]));
+for(const el of Object.values(elements))el.classList.owner=el;
+const location={hash:''};let onHash;
+vm.runInNewContext(script,{document:{getElementById:id=>elements[id],querySelector:()=>element()},location,window:{addEventListener:(name,fn)=>{onHash=fn;}}});
+assert.ok(elements['view-docente'].active&&!elements['view-admin'].active);
+location.hash='#supervisar';onHash();
+assert.ok(elements['view-admin'].active&&!elements['view-docente'].active);
+location.hash='#agendar';onHash();
+assert.ok(elements['view-docente'].active&&!elements['view-admin'].active);
+for(const m of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)){if(!m[1].includes('type="module"'))new vm.Script(m[2]);}
+console.log('Private Agenda footer navigation and unchanged authentication verified');

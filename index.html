@@ -680,7 +680,14 @@
 .ac-footer .icon,.ac-footer a svg{width:17px;height:17px;font-size:17px}
 .ac-footer .wa-ic{fill:#4fd27b;stroke:none}
 .ac-footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);color:#8ea3b8;font-size:12.5px;line-height:1.6}
-.ac-footer-bottom span:last-child{max-width:640px}
+.ac-footer-bottom > span:last-child{max-width:640px}
+.ac-footer-bottom .footer-copyright{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.ac-footer-bottom .footer-admin-entry{display:inline-flex;align-items:center;gap:4px;color:inherit;font-size:11px;line-height:1.4;margin:0 0 0 8px;padding:6px 5px;vertical-align:middle;text-decoration:none;border-radius:4px}
+.ac-footer-bottom .footer-admin-entry svg{width:12px;height:12px}
+.ac-footer-bottom .footer-admin-entry:hover,.ac-footer-bottom .footer-admin-entry:focus-visible{color:#fff;text-decoration:underline}
+.agenda-view-heading{font-size:1.15rem;color:#17395f;margin:0 0 1.25rem;scroll-margin-top:96px}
+.agenda-return{display:inline-block;margin:0 0 12px;color:#17395f;font-size:.85rem}
+@media(max-width:640px){.ac-footer-bottom .footer-admin-entry{min-height:32px;padding:6px 8px;margin-left:4px}}
 .ac-hero{padding:56px 0 120px;text-align:center}
 .ac-hero .ac-container{position:relative}
 .ac-hero h1{font-size:clamp(34px,5vw,56px);line-height:1.06;letter-spacing:-.035em;margin:22px auto 16px;max-width:760px;color:#fff;font-family:var(--font-h)}
@@ -784,16 +791,13 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
 <div class="ac-promo-bar">Estamos abriendo la reserva de cupos de acompañamiento 2027.<a href="https://aulaceleste.cl/reservas.html">Reserva tu cupo →</a></div>
 <header class="ac-site-header"><div class="ac-container ac-header-inner">
  <a class="ac-brand" href="https://aulaceleste.cl/" aria-label="Aula Celeste, inicio"><img src="logo.webp" alt="Logo Aula Celeste" decoding="async"><span><span class="ac-brand-title">Aula Celeste</span><span class="ac-brand-sub">Educación que acompaña</span></span></a>
- <!--acx--><nav class="acx" aria-label="Navegación principal"><button type="button" class="acx-burger" aria-expanded="false" aria-label="Abrir o cerrar el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span></button><ul class="acx-list"><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Servicios<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/asesoria-portafolio-docente.html">Asesoría de portafolio<small>Acompañamiento personalizado en tu evaluación docente</small></a><a href="https://aulaceleste.cl/#capacitaciones">Capacitaciones y formación<small>Talleres para docentes y establecimientos</small></a><a href="https://aulaceleste.cl/#historia">Quiénes somos<small>Trayectoria y forma de trabajo</small></a><a href="https://aulaceleste.cl/#solicitar">Escríbenos<small>Cuéntanos qué necesitas</small></a></div></li><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Preparación ECEP<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/ecep.html">Guía de preparación<small>Cómo prepararte paso a paso</small></a><a href="https://aulaceleste.cl/ensayos.html">Ensayos interactivos<small>Practica con preguntas tipo ECEP</small></a></div></li><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Recursos<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/recursos.html">Biblioteca de guías<small>Guías gratuitas en PDF y fuentes oficiales</small></a><a href="https://aulaceleste.cl/simulador-tramos.html">Simulador de tramos <span class="acx-tag">Gratis</span><small>Calcula tu posible tramo sin dar datos</small></a><a href="https://aulaceleste.cl/guia-tramos.html">Guía de tramos<small>Reconocimiento profesional explicado simple</small></a></div></li><li class="acx-item"><a class="acx-link acx-gold" href="https://aulaceleste.cl/reservas.html">Cupos 2027</a></li><li class="acx-item acx-end"><a class="acx-link acx-outline" href="https://aulaceleste.cl/portal/">Portal Docente</a><a class="acx-link acx-cta" href="https://aulaceleste.cl/agenda/" aria-current="page">Agendar asesoría</a><a class="acx-link acx-admin" href="#" rel="nofollow" title="Panel de administración" onclick="var t=document.querySelectorAll('.tab')[1];if(t){t.click();var c=document.querySelector('.ac-pull');if(c)c.scrollIntoView({behavior:'smooth'});}return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Admin</a></li></ul></nav><!--/acx-->
+ <!--acx--><nav class="acx" aria-label="Navegación principal"><button type="button" class="acx-burger" aria-expanded="false" aria-label="Abrir o cerrar el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span></button><ul class="acx-list"><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Servicios<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/asesoria-portafolio-docente.html">Asesoría de portafolio<small>Acompañamiento personalizado en tu evaluación docente</small></a><a href="https://aulaceleste.cl/#capacitaciones">Capacitaciones y formación<small>Talleres para docentes y establecimientos</small></a><a href="https://aulaceleste.cl/#historia">Quiénes somos<small>Trayectoria y forma de trabajo</small></a><a href="https://aulaceleste.cl/#solicitar">Escríbenos<small>Cuéntanos qué necesitas</small></a></div></li><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Preparación ECEP<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/ecep.html">Guía de preparación<small>Cómo prepararte paso a paso</small></a><a href="https://aulaceleste.cl/ensayos.html">Ensayos interactivos<small>Practica con preguntas tipo ECEP</small></a></div></li><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Recursos<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/recursos.html">Biblioteca de guías<small>Guías gratuitas en PDF y fuentes oficiales</small></a><a href="https://aulaceleste.cl/simulador-tramos.html">Simulador de tramos <span class="acx-tag">Gratis</span><small>Calcula tu posible tramo sin dar datos</small></a><a href="https://aulaceleste.cl/guia-tramos.html">Guía de tramos<small>Reconocimiento profesional explicado simple</small></a></div></li><li class="acx-item"><a class="acx-link acx-gold" href="https://aulaceleste.cl/reservas.html">Cupos 2027</a></li><li class="acx-item acx-end"><a class="acx-link acx-outline" href="https://aulaceleste.cl/portal/">Portal Docente</a><a class="acx-link acx-cta" href="https://aulaceleste.cl/agenda/" aria-current="page">Agendar asesoría</a></li></ul></nav><!--/acx-->
 </div></header><section class="ac-hero"><div class="ac-container"><span class="ac-eyebrow"><i></i>Asesoría portafolio docente</span><h1>Agenda tu <em>hora de asesoría</em></h1><p class="lead">Elige un bloque disponible y deja tus datos. Te contactaremos por WhatsApp para confirmar.</p><ul class="ac-hero-trust"><li>Atención por Google Meet</li><li>Sin costo por agendar</li><li>Servicio independiente y transparente</li></ul></div></section></div>
 
   <div class="ac-pull">
   <div class="container">
     <div class="card">
-      <div class="tabs">
-        <button class="tab active" onclick="switchTab('docente', this)">📅 Agendar hora</button>
-        <button class="tab" onclick="switchTab('admin', this)">🔒 Supervisar</button>
-      </div>
+      <h2 id="agenda-view-heading" class="agenda-view-heading" tabindex="-1">Agendar hora</h2>
 
       <!-- Vista docente -->
       <div id="view-docente" class="view active">
@@ -818,12 +822,13 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
 
       <!-- Vista admin -->
       <div id="view-admin" class="view">
+        <a href="#agendar" class="agenda-return">← Volver a agendar hora</a>
         <div id="admin-login">
           <div id="msg-login" class="msg"></div>
           <div class="login-box">
             <img src="logo.webp" alt="Logo" class="login-logo"  decoding="async"/>
             <h3>Acceso de supervisión</h3>
-            <p>Ingresa la contraseña para ver y gestionar los agendamientos.</p>
+            <p>Ingresa el correo y la contraseña de tu cuenta administrativa de Agenda para gestionar los agendamientos.</p>
             <div class="field-wrap">
               <input type="email" id="email-input" placeholder="Correo electrónico" autocomplete="username" />
             </div>
@@ -876,7 +881,7 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
   <div><h4>Accesos</h4><a href="https://aulaceleste.cl/agenda/">Agendar asesoría</a><a href="https://aulaceleste.cl/portal/">Portal Docente</a><a href="https://aulaceleste.cl/ensayos.html">Sistema de ensayos ECEP</a><a href="https://aulaceleste.cl/privacidad.html">Política de privacidad</a></div>
   <div><h4>Contacto</h4><a href="https://wa.me/56930166077" target="_blank" rel="noopener">+56 9 3016 6077</a><a href="mailto:aulaceleste.educacion@gmail.com">aulaceleste.educacion@gmail.com</a><a href="https://www.tiktok.com/@aulaceleste.educacion" target="_blank" rel="noopener">TikTok · @aulaceleste.educacion</a><a href="https://www.instagram.com/aula.celeste/" target="_blank" rel="noopener">Instagram · @aula.celeste</a></div>
  </div>
- <div class="ac-footer-bottom"><span>© 2026 Aula Celeste</span><span>Servicio independiente, sin vinculación con el CPEIP ni con el Ministerio de Educación. La asesoría no garantiza resultados en evaluaciones oficiales.</span></div>
+ <div class="ac-footer-bottom"><span class="footer-copyright">© 2026 Aula Celeste <a class="footer-admin-entry" href="#supervisar" rel="nofollow" aria-label="Administración privada de Agenda" title="Administración privada de Agenda"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Admin</span></a></span><span>Servicio independiente, sin vinculación con el CPEIP ni con el Ministerio de Educación. La asesoría no garantiza resultados en evaluaciones oficiales.</span></div>
 </div></footer>
 
   <script type="module">
@@ -1726,13 +1731,6 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
       }
     };
 
-    window.switchTab = (tab, el) => {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      el.classList.add('active');
-      document.getElementById('view-' + tab).classList.add('active');
-    };
-
     function mostrarMsg(id, tipo, texto) {
       const el = document.getElementById(id);
       el.className = 'msg ' + tipo; el.textContent = texto;
@@ -1837,6 +1835,26 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
 
     renderBloques();
   </script>
+<script id="agenda-private-navigation">
+(function(){
+  const heading=document.getElementById('agenda-view-heading');
+  const docente=document.getElementById('view-docente');
+  const admin=document.getElementById('view-admin');
+  function update(scroll){
+    const privateView=location.hash==='#supervisar';
+    docente.classList.toggle('active',!privateView);
+    admin.classList.toggle('active',privateView);
+    heading.textContent=privateView?'Administración de Agenda':'Agendar hora';
+    if(scroll&&(privateView||location.hash==='#agendar')){
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:'start'});
+    }
+  }
+  window.addEventListener('hashchange',()=>update(true));
+  document.querySelector('.footer-admin-entry').addEventListener('click',()=>{if(location.hash==='#supervisar')update(true);});
+  update(location.hash==='#supervisar');
+})();
+</script>
 <script id="acx-js">(function(){
 if(window.__acx)return;window.__acx=1;
 function closeAll(root,except){var items=(root||document).querySelectorAll('.acx-item.open');for(var i=0;i<items.length;i++){if(items[i]!==except){items[i].classList.remove('open');var b=items[i].querySelector('.acx-toggle');if(b)b.setAttribute('aria-expanded','false');}}}
