@@ -1,4 +1,7 @@
 import {initializeApp} from "firebase-admin/app";
+import {getAuth} from "firebase-admin/auth";
+import {defineSecret} from "firebase-functions/params";
+import {createHash, timingSafeEqual} from "node:crypto";
 import {
   FieldValue,
   getFirestore,
@@ -433,5 +436,59 @@ export const cancelarReserva = onCall(
         "No fue posible cancelar la reserva.",
       );
     }
+  },
+);
+
+// Configuration in Secret Manager only; never commit the key or the administrator UID.
+const agendaAdminConfig = defineSecret("AGENDA_ADMIN_CONFIG");
+
+export const iniciarAdminAgenda = onCall(
+  {region: REGION, timeoutSeconds: 20, maxInstances: 3,
+    secrets: [agendaAdminConfig], enforceAppCheck: true},
+  async (request) => {
+    const clave = request.data?.clave;
+    if (typeof clave !== "string" || !clave || clave.length > 128) {
+      throw new HttpsError("invalid-argument", "Clave no válida.");
+    }
+    let config: {uid?: unknown; clave?: unknown};
+    try {
+      config = JSON.parse(agendaAdminConfig.value());
+      if (typeof config.uid !== "string" || !config.uid ||
+          typeof config.clave !== "string" || config.clave.length < 8) {
+        throw new Error("config");
+      }
+    } catch {
+      throw new HttpsError("failed-precondition", "Acceso aún no configurado.");
+    }
+    const digest = (s: string) => createHash("sha256").update(s, "utf8").digest();
+    const valid = timingSafeEqual(digest(clave), digest(config.clave as string));
+    // Global persistent limit: at most five failed attempts per fifteen minutes,
+    // independent of IP, browser or anonymous account. Transaction prevents races.
+    const ref = db.collection("_agenda_admin_security").doc("login");
+    const status = await db.runTransaction(async (tx) => {
+      const snap = await tx.get(ref);
+      const now = Date.now();
+      const data = snap.data();
+      const until = Number(data?.until || 0);
+      const count = until > now ? Number(data?.count || 0) : 0;
+      if (count >= 5) return "blocked";
+      if (!valid) {
+        tx.set(ref, {count: count + 1, until: until > now ? until : now + 900000});
+        return "invalid";
+      }
+      tx.set(ref, {count: 0, until: 0});
+      return "valid";
+    });
+    if (status === "blocked") throw new HttpsError("resource-exhausted", "Demasiados intentos.");
+    if (status !== "valid") throw new HttpsError("permission-denied", "Clave no válida.");
+    // Authenticate an EXISTING, enabled administrator only; never create accounts
+    // or elevate a non-admin. Firestore and cancellation rules remain unchanged.
+    const auth = getAuth();
+    const user = await auth.getUser(config.uid as string);
+    if (user.disabled || user.customClaims?.admin !== true) {
+      throw new HttpsError("permission-denied", "Acceso no autorizado.");
+    }
+    const token = await auth.createCustomToken(user.uid);
+    return {token};
   },
 );

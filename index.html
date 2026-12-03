@@ -828,16 +828,14 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
           <div class="login-box">
             <img src="logo.webp" alt="Logo" class="login-logo"  decoding="async"/>
             <h3>Acceso de supervisión</h3>
-            <p>Ingresa el correo y la contraseña de tu cuenta administrativa de Agenda para gestionar los agendamientos.</p>
-            <div class="field-wrap">
-              <input type="email" id="email-input" placeholder="Correo electrónico" autocomplete="username" />
-            </div>
-
-            <div class="field-wrap">
-              <input type="password" id="pwd-input" placeholder="Contraseña" autocomplete="current-password"
-                onkeydown="if(event.key === 'Enter') verificarPwd()" />
-            </div>
-            <button class="btn-primary" onclick="verificarPwd()">🔐 Ingresar</button>
+            <p>Ingresa tu clave administrativa de Agenda. No necesitas correo electrónico.</p>
+            <form id="agenda-admin-form" onsubmit="event.preventDefault(); verificarPwd();">
+              <div class="field-wrap">
+                <label for="pwd-input">Clave de administración</label>
+                <input type="password" id="pwd-input" autocomplete="current-password" required maxlength="128" />
+              </div>
+              <button id="agenda-admin-submit" class="btn-primary" type="submit">🔐 Ingresar</button>
+            </form>
           </div>
         </div>
         <div id="admin-panel" style="display:none">
@@ -899,7 +897,7 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
       getAuth,
       connectAuthEmulator,
       signInAnonymously,
-      signInWithEmailAndPassword,
+      signInWithCustomToken,
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -908,6 +906,8 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
       ReCaptchaV3Provider
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 
+
+    import {getFunctions, httpsCallable, connectFunctionsEmulator} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyD4x1DPMCzEjY33s3wFKSBAvxSQ0d7svPk",
@@ -937,6 +937,8 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
 
     const db = getFirestore(app);
     const auth = getAuth(app);
+    const agendaFunctions = getFunctions(app, "southamerica-west1");
+    const iniciarAdminAgenda = httpsCallable(agendaFunctions, "iniciarAdminAgenda");
 
     if (window.location.protocol === "file:") {
       document.body.innerHTML = `
@@ -967,6 +969,7 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
 
     if (esEntornoLocal) {
       connectFirestoreEmulator(db, "127.0.0.1", 8080);
+      connectFunctionsEmulator(agendaFunctions, "127.0.0.1", 5001);
 
       connectAuthEmulator(
         auth,
@@ -1690,36 +1693,24 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
     };
 
     window.verificarPwd = async () => {
-      const email = document
-        .getElementById("email-input")
-        .value
-        .trim();
-
-      const password = document
-        .getElementById("pwd-input")
-        .value;
-
-      if (!email || !password) {
-        mostrarMsg(
-          "msg-login",
-          "error",
-          "Ingresa el correo y la contraseña."
-        );
-        return;
-      }
-
+      const input = document.getElementById("pwd-input");
+      const button = document.getElementById("agenda-admin-submit");
+      if (button.disabled) return;
+      const clave = input.value;
+      if (!clave) return;
+      button.disabled = true;
+      input.value = "";
       try {
-        await signInWithEmailAndPassword(auth, email, password);
+        const result = await iniciarAdminAgenda({clave});
+        if (!result.data || typeof result.data.token !== "string") throw new Error("invalid response");
+        await signInWithCustomToken(auth, result.data.token);
       } catch (error) {
-        console.error("Error de autenticación:", error.code);
-
-        document.getElementById("pwd-input").value = "";
-
-        mostrarMsg(
-          "msg-login",
-          "error",
-          "No fue posible iniciar sesión. Revisa tus credenciales."
-        );
+        mostrarMsg("msg-login", "error",
+          error.code === "functions/resource-exhausted" ?
+          "Demasiados intentos. Inténtalo más tarde." :
+          "No fue posible iniciar sesión. Comprueba la clave o inténtalo más tarde.");
+      } finally {
+        button.disabled = false;
       }
     };
 
@@ -1804,10 +1795,6 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
 
         login.style.display = "none";
         panel.style.display = "block";
-
-        document.getElementById(
-          "email-input"
-        ).value = "";
 
         document.getElementById(
           "pwd-input"
