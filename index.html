@@ -1026,6 +1026,8 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
     let diaElegido = null;
     let seleccionado = null;
     let disponibilidad = [];
+    let disponibilidadLista=false;
+    let reservaEnCurso=false;
     let reservasPrivadas = [];
     let unsubscribeReservasPrivadas = null;
     let adminAutenticado = false;
@@ -1066,65 +1068,42 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
 
 
 
-    function getLunes(offsetSemana = 0) {
-      const hoy = new Date();
-      const dia = hoy.getDay();
-      const diffLunes = (dia === 0) ? -6 : 1 - dia;
-      const lunes = new Date(hoy);
-      lunes.setDate(hoy.getDate() + diffLunes + offsetSemana * 7);
-      lunes.setHours(0, 0, 0, 0);
-      return lunes;
+    function ahoraChile() {
+      const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+      return {dia:p.year+'-'+p.month+'-'+p.day,hora:p.hour+':'+p.minute};
     }
-
-    function getDiasDeSemanana(offsetSemana) {
-      const lunes = getLunes(offsetSemana);
-      const dias = [];
-      for (let i = 0; i < 6; i++) {
-        const d = new Date(lunes);
-        d.setDate(lunes.getDate() + i);
-        const dow = d.getDay() === 0 ? 7 : d.getDay();
-        if (HORARIOS[dow]) dias.push({ fecha: d, dow, config: HORARIOS[dow] });
-      }
+    function getLunes(offsetSemana=0){
+      const hoy=new Date(ahoraChile().dia+'T00:00:00Z'),dia=hoy.getUTCDay();
+      hoy.setUTCDate(hoy.getUTCDate()+(dia===0?-6:1-dia)+offsetSemana*7);return hoy;
+    }
+    function getDiasDeSemanana(offsetSemana){
+      const lunes=getLunes(offsetSemana),dias=[];
+      for(let i=0;i<6;i++){const d=new Date(lunes);d.setUTCDate(lunes.getUTCDate()+i);const dow=d.getUTCDay()||7;if(HORARIOS[dow])dias.push({fecha:d,dow,config:HORARIOS[dow]})}
       return dias;
     }
-
-    function crearIdReserva(diaISO, hora) {
-      return `${diaISO}_${hora.replace(":", "-")}`;
-    }
-    function isoFecha(fecha) { return fecha.toISOString().split('T')[0]; }
-    function formatFecha(fecha) { return `${fecha.getDate()} de ${MESES_ES[fecha.getMonth()]}`; }
-
-    function esPasado(fecha, hora) {
-      const ahora = new Date();
-      const [h] = hora.split(':').map(Number);
-      const bloque = new Date(fecha);
-      bloque.setHours(h + 1, 0, 0, 0);
-      return bloque < ahora;
-    }
-
-    function getWeekKey(fecha) {
-      const lunes0 = getLunes(0);
-      const lunes1 = getLunes(1);
-      const lunesSig = getLunes(2);
-      if (fecha >= lunes0 && fecha < lunes1) return 0;
-      if (fecha >= lunes1 && fecha < lunesSig) return 1;
-      return -1;
-    }
+    function crearIdReserva(diaISO,hora){return diaISO+'_'+hora.replace(':','-')}
+    function isoFecha(fecha){return fecha.toISOString().slice(0,10)}
+    function formatFecha(fecha){return fecha.getUTCDate()+' de '+MESES_ES[fecha.getUTCMonth()]}
+    function esPasado(fecha,hora){const ahora=ahoraChile();return isoFecha(fecha)+'T'+hora<=ahora.dia+'T'+ahora.hora}
+    function getWeekKey(fecha){const iso=isoFecha(fecha);return iso>=isoFecha(getLunes(0))&&iso<isoFecha(getLunes(1))?0:iso>=isoFecha(getLunes(1))&&iso<isoFecha(getLunes(2))?1:-1}
 
     function renderBloques() {
       const container=document.getElementById('bloques-container'),dayNav=document.getElementById('ac-agenda-days');
       const dias=getDiasDeSemanana(semanaSeleccionada);
+      const submit=document.getElementById('btn-agendar');
+      if(!disponibilidadLista){dayNav.hidden=true;container.textContent='Consultando disponibilidad actual…';submit.disabled=true;return}
       const available=({fecha,config})=>config.horas.some(h=>!esPasado(fecha,h)&&!disponibilidad.some(d=>d.diaISO===isoFecha(fecha)&&d.hora===h&&d.ocupado===true));
       if(!dias.some(d=>isoFecha(d.fecha)===diaElegido))diaElegido=isoFecha((dias.find(available)||dias[0]).fecha);
       dayNav.hidden=false;dayNav.replaceChildren();
-      dias.forEach(d=>{const iso=isoFecha(d.fecha),button=document.createElement('button');button.type='button';button.setAttribute('aria-pressed',String(iso===diaElegido));button.setAttribute('aria-label',d.config.nombre+' '+formatFecha(d.fecha));const label=document.createElement('span'),num=document.createElement('strong');label.textContent=d.config.nombre.slice(0,3);num.textContent=d.fecha.getDate();button.append(label,num);button.addEventListener('click',()=>{diaElegido=iso;seleccionado=null;renderBloques();dayNav.querySelector('[aria-pressed="true"]')?.focus()});dayNav.append(button)});
+      dias.forEach(d=>{const iso=isoFecha(d.fecha),button=document.createElement('button');button.type='button';button.setAttribute('aria-pressed',String(iso===diaElegido));button.setAttribute('aria-label',d.config.nombre+' '+formatFecha(d.fecha));const label=document.createElement('span'),num=document.createElement('strong');label.textContent=d.config.nombre.slice(0,3);num.textContent=d.fecha.getUTCDate();button.append(label,num);button.addEventListener('click',()=>{diaElegido=iso;seleccionado=null;renderBloques();dayNav.querySelector('[aria-pressed="true"]')?.focus()});dayNav.append(button)});
       const selectedDay=dias.find(d=>isoFecha(d.fecha)===diaElegido);
       container.replaceChildren();
       if(selectedDay){const {fecha,config}=selectedDay,iso=isoFecha(fecha),heading=document.createElement('div'),grid=document.createElement('div');heading.className='section-label';heading.textContent=config.nombre+' · '+formatFecha(fecha);grid.className='block-grid';
       config.horas.forEach(hora=>{const key=iso+'|'+hora,ocupado=disponibilidad.some(d=>d.diaISO===iso&&d.hora===hora&&d.ocupado===true),pasado=esPasado(fecha,hora),selected=seleccionado?.key===key&&!ocupado&&!pasado;const button=document.createElement('button');button.type='button';button.className='block'+(pasado?' past':ocupado?' taken':selected?' selected':'');button.disabled=pasado||ocupado;button.setAttribute('aria-pressed',String(selected));const time=document.createElement('div');time.className='block-time';time.textContent=hora+' – '+String(parseInt(hora)+1).padStart(2,'0')+':00';button.append(time);if(pasado||ocupado){const tag=document.createElement('div');tag.className='block-badge'+(pasado?' past':'');tag.textContent=pasado?'Ya pasó':'Reservado';button.append(tag)}button.addEventListener('click',()=>{window._sel(key,iso,hora);container.querySelector('[aria-pressed="true"]')?.focus()});grid.append(button)});
       container.append(heading,grid)}
-      if(seleccionado&&disponibilidad.some(d=>d.diaISO===seleccionado.diaISO&&d.hora===seleccionado.hora&&d.ocupado===true))seleccionado=null;
-      document.getElementById('ac-agenda-selection').textContent=seleccionado?'Tu videollamada: '+formatFecha(new Date(seleccionado.diaISO+'T12:00:00'))+' · '+seleccionado.hora+' h (Chile).':'Selecciona un horario para tu videollamada.';
+      if(seleccionado&&(esPasado(new Date(seleccionado.diaISO+'T00:00:00Z'),seleccionado.hora)||disponibilidad.some(d=>d.diaISO===seleccionado.diaISO&&d.hora===seleccionado.hora&&d.ocupado===true)))seleccionado=null;
+      submit.disabled=reservaEnCurso||!seleccionado;
+      document.getElementById('ac-agenda-selection').textContent=seleccionado?'Tu videollamada: '+formatFecha(new Date(seleccionado.diaISO+'T12:00:00Z'))+' · '+seleccionado.hora+' h (Chile).':'Selecciona un horario para tu videollamada.';
     }
 
     window._sel=(key,iso,hora)=>{seleccionado={key,diaISO:iso,hora};renderBloques()};
@@ -1142,14 +1121,14 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
       const esta = reservasPrivadas.filter(
         reserva =>
           getWeekKey(
-            new Date(`${reserva.diaISO}T12:00:00`)
+            new Date(`${reserva.diaISO}T12:00:00Z`)
           ) === 0
       );
 
       const prox = reservasPrivadas.filter(
         reserva =>
           getWeekKey(
-            new Date(`${reserva.diaISO}T12:00:00`)
+            new Date(`${reserva.diaISO}T12:00:00Z`)
           ) === 1
       );
 
@@ -1191,13 +1170,13 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
 
       list.innerHTML = sorted.map((reserva) => {
         const fecha = new Date(
-          `${reserva.diaISO}T12:00:00`
+          `${reserva.diaISO}T12:00:00Z`
         );
 
         const semanaR = getWeekKey(fecha);
 
         const fechaStr =
-          `${DIAS_ES[fecha.getDay()]} ${formatFecha(fecha)}`;
+          `${DIAS_ES[fecha.getUTCDay()]} ${formatFecha(fecha)}`;
 
         const horaFin =
           parseInt(reserva.hora.split(":")[0], 10) + 1;
@@ -1310,7 +1289,11 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
 
     onSnapshot(
       disponibilidadRef,
+      {includeMetadataChanges:true},
       (snapshot) => {
+        if(snapshot.metadata.fromCache&&!disponibilidadLista)return;
+        disponibilidadLista=!snapshot.metadata.fromCache;
+        if(!disponibilidadLista){renderBloques();return;}
         disponibilidad = snapshot.docs.map(
           documento => ({
             id: documento.id,
@@ -1326,6 +1309,8 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
           error
         );
 
+        disponibilidadLista=false;renderBloques();
+        document.getElementById("bloques-container").textContent="No pudimos consultar los horarios. Actualiza la página.";
         mostrarMsg(
           "msg-docente",
           "error",
@@ -1404,7 +1389,8 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
         "btn-agendar"
       );
 
-      if (!nombre) {
+      if(reservaEnCurso||!disponibilidadLista)return;
+      if (!nombre || nombre.length<3) {
         mostrarMsg(
           "msg-docente",
           "error",
@@ -1459,6 +1445,7 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
         hora: seleccionado.hora,
       };
 
+      if(esPasado(new Date(bloqueSeleccionado.diaISO+"T00:00:00Z"),bloqueSeleccionado.hora)){seleccionado=null;renderBloques();mostrarMsg("msg-docente","error","El horario ya comenzó. Selecciona otro.");return;}
       const estaOcupado = disponibilidad.some(
         bloque =>
           bloque.diaISO ===
@@ -1477,6 +1464,7 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
         return;
       }
 
+      reservaEnCurso=true;
       boton.disabled = true;
       boton.textContent = "Guardando reserva...";
       try {
@@ -1529,14 +1517,14 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
         await lote.commit();
 
         const fecha = new Date(
-          `${bloqueSeleccionado.diaISO}T12:00:00`
+          `${bloqueSeleccionado.diaISO}T12:00:00Z`
         );
 
         mostrarMsg(
           "msg-docente",
           "success",
           `Listo, ${nombre}. Solicitud de videollamada registrada para el ` +
-          `${DIAS_ES[fecha.getDay()]} ` +
+          `${DIAS_ES[fecha.getUTCDay()]} ` +
           `${formatFecha(fecha)} a las ` +
           `${bloqueSeleccionado.hora}.`
         );
@@ -1577,9 +1565,8 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
         }
       }
       finally {
-        boton.disabled = false;
-        boton.textContent =
-          "Solicitar videollamada";
+        reservaEnCurso=false;
+        boton.textContent = "Solicitar videollamada";renderBloques();
       }
     };
 
