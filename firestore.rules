@@ -29,7 +29,8 @@ service cloud.firestore {
 
     function fechaYHoraValidas(
       diaISO,
-      hora
+      hora,
+      diasMax
     ) {
       let fecha = timestamp.date(
         int(diaISO[0:4]),
@@ -58,7 +59,7 @@ service cloud.firestore {
 
         && fecha
           < request.time.date()
-            + duration.value(15, "d")
+            + duration.value(diasMax, "d")
 
         // Lunes
         && (
@@ -156,11 +157,30 @@ service cloud.firestore {
       return existsAfter(ruta)
         && getAfter(ruta).data.diaISO == diaISO
         && getAfter(ruta).data.hora == hora
-        && getAfter(ruta).data.ocupado == true;
+        && getAfter(ruta).data.ocupado == true
+        && getAfter(ruta).data.get("bloqueado", false) == false;
     }
 
     match /disponibilidad_publica/{reservaId} {
       allow read: if true;
+
+      // Bloqueo excepcional: ocupa el mismo identificador que una reserva,
+      // pero no crea una ficha docente ni publica información personal.
+      allow create: if esAdmin()
+        && request.resource.data.keys().hasOnly([
+          "diaISO", "hora", "ocupado", "createdAt", "bloqueado"
+        ])
+        && request.resource.data.diaISO is string
+        && request.resource.data.hora is string
+        && idCoincide(reservaId, request.resource.data.diaISO,
+          request.resource.data.hora)
+        && fechaYHoraValidas(request.resource.data.diaISO,
+          request.resource.data.hora, 366)
+        && request.resource.data.ocupado == true
+        && request.resource.data.bloqueado == true
+        && request.resource.data.createdAt == request.time
+        && !existsAfter(/databases/$(database)/documents/reservas_privadas/$(reservaId));
+
 
       allow create: if puedeCrearReserva()
 
@@ -180,10 +200,7 @@ service cloud.firestore {
           request.resource.data.hora
         )
 
-        && fechaYHoraValidas(
-          request.resource.data.diaISO,
-          request.resource.data.hora
-        )
+        && fechaYHoraValidas(request.resource.data.diaISO, request.resource.data.hora, 15)
 
         && request.resource.data.ocupado == true
         && request.resource.data.createdAt
@@ -226,10 +243,7 @@ service cloud.firestore {
           request.resource.data.hora
         )
 
-        && fechaYHoraValidas(
-          request.resource.data.diaISO,
-          request.resource.data.hora
-        )
+        && fechaYHoraValidas(request.resource.data.diaISO, request.resource.data.hora, 15)
 
         && request.resource.data.nombre.size()
           >= 3
