@@ -779,7 +779,33 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
 .nav-toggle{display:none!important}
 .site-header .header-inner,.ac-header-inner{flex-wrap:nowrap!important;height:76px!important;padding-top:0!important;padding-bottom:0!important}
 </style>
-</head>
+<link rel="stylesheet" href="https://aulaceleste.cl/assets/site-chrome.css?v=6"><style id="ac-agenda-unified-v1">
+body{--bg:#f5f9fb;--surface2:#edf7fa;--border:#dbe7ec;--text:#17395f;--text-secondary:#536b80;--accent:#17395f;--accent-hover:#176a7e;--accent-bg:#e4f4f8;--accent-text:#176a7e;--yellow:#f2c14e;background:radial-gradient(ellipse at 50% 0,#e7f6fa,transparent 55%),var(--bg)}
+body .ac-hero{padding:35px 0 80px}body .ac-hero h1{font-size:clamp(34px,5vw,55px)}body .ac-pull{margin-top:-40px}
+body .ac-pull>.container>.card{border-radius:22px;border:1px solid #dbe7ec;border-top:4px solid #54bfd9;box-shadow:0 12px 34px #17395f13}
+body .agenda-view-heading{font-family:Poppins,Inter,sans-serif;color:#17395f;letter-spacing:-.03em}
+.ac-agenda-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 17px}
+.ac-agenda-steps>div{display:flex;align-items:center;gap:6px;padding:9px;background:#eef7fa;border:1px solid #dbe7ec;border-radius:12px;font-size:.76rem;color:#17395f;font-weight:650}
+.ac-agenda-steps b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#17395f;color:white;flex:none}
+body .week-selector{gap:7px}body .week-btn{min-height:44px;border-radius:12px}
+body .week-btn.active{background:#17395f;color:white;border-color:#17395f}
+#ac-agenda-days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:12px 0}
+#ac-agenda-days button{display:grid;gap:2px;place-items:center;min-height:57px;padding:6px 2px;border:1px solid #dbe7ec;border-radius:11px;background:#fff;color:#17395f;font:650 .74rem Inter,sans-serif;cursor:pointer}
+#ac-agenda-days button strong{font-size:1.1rem}#ac-agenda-days button[aria-pressed=true]{background:#17395f;border-color:#17395f;color:white;box-shadow:0 4px 12px #17395f20}
+#ac-agenda-days button:disabled{opacity:.48;cursor:default}#ac-agenda-days[hidden]{display:none}
+body .block-grid{grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px}
+body button.block{font:inherit;text-align:center;min-height:52px;width:100%;transition:background .2s,border-color .2s,transform .18s}
+body .block.selected{background:#17395f;color:white;border-color:#17395f;box-shadow:0 5px 13px #17395f22}body .block.selected .block-time{color:white}body .block:not(:disabled):active{transform:scale(.97)}
+body .block:disabled{cursor:default}
+#ac-agenda-selection{margin:14px 0;padding:12px;border:1px solid #cde6ed;border-radius:12px;background:#eef8fb;color:#17395f;font-size:.86rem}
+body .btn-primary{background:linear-gradient(135deg,#17395f,#176a7e);border-radius:12px;min-height:48px;box-shadow:0 5px 15px #17395f17}
+body .stat{border-top:3px solid #54bfd9}body .stat:nth-child(2){border-top-color:#e5b64c}body .stat:nth-child(3){border-top-color:#63b69e}
+body .admin-row{border-radius:13px;box-shadow:0 4px 12px #17395f08}body .field-wrap input{font-size:16px;border-radius:11px;min-height:44px}
+body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) both}
+@keyframes acAgendaEnter{from{opacity:.2;transform:translateY(13px)}to{opacity:1;transform:none}}
+@media(max-width:700px){body .ac-hero{padding:25px 0 60px}body .ac-pull{margin-top:-30px}body .ac-hero h1{font-size:clamp(29px,7vw,42px)}body .ac-hero .lead{font-size:.9rem}body .ac-pull>.container>.card{padding:16px} .ac-agenda-steps>div{flex-direction:column;text-align:center;font-size:.68rem}body .block-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){body .ac-agenda-motion{animation:none!important}body .block{transition:none}}
+</style></head>
 
 <body><a class="acx-skip" href="#contenido">Saltar al contenido</a>
 
@@ -789,10 +815,10 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
  <div class="ac-utility-right"><a href="https://www.tiktok.com/@aulaceleste.educacion" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/aula.celeste/" target="_blank" rel="noopener">Instagram</a></div>
 </div></div>
 <div class="ac-promo-bar">Estamos abriendo la reserva de cupos de acompañamiento 2027.<a href="https://aulaceleste.cl/reservas.html">Reserva tu cupo →</a></div>
-<header class="ac-site-header"><div class="ac-container ac-header-inner">
- <a class="ac-brand" href="https://aulaceleste.cl/" aria-label="Aula Celeste, inicio"><img src="logo.webp" alt="Logo Aula Celeste" decoding="async"><span><span class="ac-brand-title">Aula Celeste</span><span class="ac-brand-sub">Educación que acompaña</span></span></a>
+<header class="ac-site-header ac-public-header"><div class="ac-container ac-header-inner">
+ <a class="ac-brand" href="https://aulaceleste.cl/" aria-label="Aula Celeste, inicio"><img src="https://aulaceleste.cl/assets/logo-colibri-192.png" alt="Logo Aula Celeste" decoding="async"><span><span class="ac-brand-title">Aula Celeste</span><span class="ac-brand-sub">Educación que acompaña</span></span></a>
  <!--acx--><nav class="acx" aria-label="Navegación principal"><button type="button" class="acx-burger" aria-expanded="false" aria-label="Abrir o cerrar el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span></button><ul class="acx-list"><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Servicios<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/asesoria-portafolio-docente.html">Asesoría de portafolio<small>Acompañamiento personalizado en tu evaluación docente</small></a><a href="https://aulaceleste.cl/#capacitaciones">Capacitaciones y formación<small>Talleres para docentes y establecimientos</small></a><a href="https://aulaceleste.cl/#historia">Quiénes somos<small>Trayectoria y forma de trabajo</small></a><a href="https://aulaceleste.cl/#solicitar">Escríbenos<small>Cuéntanos qué necesitas</small></a></div></li><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Preparación ECEP<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/ecep.html">Guía de preparación<small>Cómo prepararte paso a paso</small></a><a href="https://aulaceleste.cl/ensayos.html">Ensayos interactivos<small>Practica con preguntas tipo ECEP</small></a></div></li><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Recursos<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/recursos.html">Biblioteca de guías<small>Guías gratuitas en PDF y fuentes oficiales</small></a><a href="https://aulaceleste.cl/simulador-tramos.html">Simulador de tramos <span class="acx-tag">Gratis</span><small>Calcula tu posible tramo sin dar datos</small></a><a href="https://aulaceleste.cl/guia-tramos.html">Guía de tramos<small>Reconocimiento profesional explicado simple</small></a></div></li><li class="acx-item"><a class="acx-link acx-gold" href="https://aulaceleste.cl/reservas.html">Cupos 2027</a></li><li class="acx-item acx-end"><a class="acx-link acx-outline" href="https://aulaceleste.cl/portal/">Portal Docente</a><a class="acx-link acx-cta" href="https://aulaceleste.cl/agenda/" aria-current="page">Agendar asesoría</a></li></ul></nav><!--/acx-->
-</div></header><section class="ac-hero"><div class="ac-container"><span class="ac-eyebrow"><i></i>Asesoría portafolio docente</span><h1>Agenda tu <em>hora de asesoría</em></h1><p class="lead">Elige un bloque disponible y deja tus datos. Te contactaremos por WhatsApp para confirmar.</p><ul class="ac-hero-trust"><li>Atención por Google Meet</li><li>Sin costo por agendar</li><li>Servicio independiente y transparente</li></ul></div></section></div>
+</div></header><section class="ac-hero"><div class="ac-container"><span class="ac-eyebrow"><i></i>Asesoría portafolio docente</span><h1>Agenda tu <em>hora de asesoría</em></h1><p class="lead">Elige un horario para tu videollamada. Te contactaremos por WhatsApp para confirmar.</p><ul class="ac-hero-trust"><li>Atención por Google Meet</li><li>Sin costo por agendar</li><li>Servicio independiente y transparente</li></ul></div></section></div>
 
   <div class="ac-pull">
   <div class="container">
@@ -802,22 +828,22 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
       <!-- Vista docente -->
       <div id="view-docente" class="view active">
         <div id="msg-docente" class="msg"></div>
-        <div class="week-selector">
+        <div class="ac-agenda-steps" aria-label="Pasos para agendar"><div><b>1</b> Elige día</div><div><b>2</b> Elige hora</div><div><b>3</b> Tus datos</div></div><div class="week-selector">
           <button class="week-btn active" id="wb-0" onclick="selSemana(0)">⭐ Esta semana</button>
           <button class="week-btn" id="wb-1" onclick="selSemana(1)">📆 Próxima semana</button>
         </div>
-        <div id="bloques-container">
+        <div id="ac-agenda-days" role="group" aria-label="Días disponibles" hidden></div><div id="bloques-container">
           <div class="loading">Cargando bloques disponibles...</div>
         </div>
-        <div class="field-wrap" style="margin-top:1.25rem">
-          <label>Tu nombre completo</label>
+        <p id="ac-agenda-selection" role="status">Selecciona un horario para tu videollamada.</p><div class="field-wrap" style="margin-top:1.25rem">
+          <label for="nombre">Tu nombre completo</label>
           <input type="text" id="nombre" placeholder="Ej: María González" autocomplete="name" />
         </div>
         <div class="field-wrap">
-          <label>Tu número de celular (WhatsApp)</label>
+          <label for="celular">Tu número de celular (WhatsApp)</label>
           <input type="tel" id="celular" placeholder="Ej: 912345678 o +56912345678" autocomplete="tel" />
         </div>
-        <button id="btn-agendar" class="btn-primary" onclick="agendar()">✅ Confirmar agendamiento</button>
+        <button id="btn-agendar" class="btn-primary" onclick="agendar()">Solicitar videollamada</button><p style="font-size:.75rem;color:#536b80;line-height:1.5;margin-top:10px">La solicitud reserva el horario. Coordinaremos el enlace de Google Meet por WhatsApp. <a href="https://aulaceleste.cl/privacidad.html">Privacidad</a>.</p>
       </div>
 
       <!-- Vista admin -->
@@ -826,7 +852,7 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
         <div id="admin-login">
           <div id="msg-login" class="msg"></div>
           <div class="login-box">
-            <img src="logo.webp" alt="Logo" class="login-logo"  decoding="async"/>
+            <img src="https://aulaceleste.cl/assets/logo-colibri-192.png" alt="Logo" class="login-logo"  decoding="async"/>
             <h3>Acceso de supervisión</h3>
             <p>Ingresa tu clave de administración de Agenda.</p>
             <form id="agenda-admin-form">
@@ -875,7 +901,7 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
   </div>
 <footer class="ac-footer"><div class="ac-container">
  <div class="ac-footer-grid">
-  <div><div class="ac-footer-brand"><img src="logo.webp" alt="" decoding="async">Aula Celeste</div><p>Recursos, asesorías y formación para docentes y comunidades escolares. Un espacio para aprender, compartir y avanzar.</p></div>
+  <div><div class="ac-footer-brand"><img src="https://aulaceleste.cl/assets/logo-colibri-192.png" alt="" decoding="async">Aula Celeste</div><p>Recursos, asesorías y formación para docentes y comunidades escolares. Un espacio para aprender, compartir y avanzar.</p></div>
   <div><h4>Explora</h4><a href="https://aulaceleste.cl/#servicios">Servicios</a><a href="https://aulaceleste.cl/ecep.html">Preparación ECEP</a><a href="https://aulaceleste.cl/recursos.html">Recursos gratuitos</a><a href="https://aulaceleste.cl/reservas.html">Reserva de cupos 2027</a><a href="https://aulaceleste.cl/simulador-tramos.html">Simulador de tramos</a></div>
   <div><h4>Accesos</h4><a href="https://aulaceleste.cl/agenda/">Agendar asesoría</a><a href="https://aulaceleste.cl/portal/">Portal Docente</a><a href="https://aulaceleste.cl/ensayos.html">Sistema de ensayos ECEP</a><a href="https://aulaceleste.cl/privacidad.html">Política de privacidad</a></div>
   <div><h4>Contacto</h4><a href="https://wa.me/56930166077" target="_blank" rel="noopener">+56 9 3016 6077</a><a href="mailto:aulaceleste.educacion@gmail.com">aulaceleste.educacion@gmail.com</a><a href="https://www.tiktok.com/@aulaceleste.educacion" target="_blank" rel="noopener">TikTok · @aulaceleste.educacion</a><a href="https://www.instagram.com/aula.celeste/" target="_blank" rel="noopener">Instagram · @aula.celeste</a></div>
@@ -997,6 +1023,7 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
     const MESES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 
     let semanaSeleccionada = 0;
+    let diaElegido = null;
     let seleccionado = null;
     let disponibilidad = [];
     let reservasPrivadas = [];
@@ -1085,46 +1112,23 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
     }
 
     function renderBloques() {
-      const container = document.getElementById('bloques-container');
-      const dias = getDiasDeSemanana(semanaSeleccionada);
-      let html = '';
-      dias.forEach(({ fecha, config }) => {
-        const iso = isoFecha(fecha);
-        html += `<div class="section-label">${config.nombre} <span class="date-pill">${formatFecha(fecha)}</span></div>`;
-        html += `<div class="block-grid">`;
-        config.horas.forEach(hora => {
-          const key = `${iso}|${hora}`;
-          const ocupado = disponibilidad.find(
-            bloque =>
-              bloque.diaISO === iso &&
-              bloque.hora === hora &&
-              bloque.ocupado === true
-          );
-          const pasado = esPasado(fecha, hora);
-          let cls = 'block';
-          if (pasado) cls += ' past';
-          else if (ocupado) cls += ' taken';
-          else if (seleccionado && seleccionado.key === key) cls += ' selected';
-          const finStr = `${String(parseInt(hora.split(':')[0]) + 1).padStart(2, '0')}:00`;
-          html += `<div class="${cls}" ${(!ocupado && !pasado) ? `onclick="window._sel('${key}','${iso}','${hora}')"` : ''}>
-          <div class="block-time">${hora} – ${finStr}</div>
-          ${pasado ? `<div class="block-badge past">Ya pasó</div>` : ''}
-          ${ocupado && !pasado
-              ? `<div class="block-badge">Reservado</div>`
-              : ''}
-        </div>`;
-        });
-        html += `</div>`;
-      });
-      container.innerHTML = html || '<div class="empty">No hay bloques disponibles</div>';
+      const container=document.getElementById('bloques-container'),dayNav=document.getElementById('ac-agenda-days');
+      const dias=getDiasDeSemanana(semanaSeleccionada);
+      const available=({fecha,config})=>config.horas.some(h=>!esPasado(fecha,h)&&!disponibilidad.some(d=>d.diaISO===isoFecha(fecha)&&d.hora===h&&d.ocupado===true));
+      if(!dias.some(d=>isoFecha(d.fecha)===diaElegido))diaElegido=isoFecha((dias.find(available)||dias[0]).fecha);
+      dayNav.hidden=false;dayNav.replaceChildren();
+      dias.forEach(d=>{const iso=isoFecha(d.fecha),button=document.createElement('button');button.type='button';button.setAttribute('aria-pressed',String(iso===diaElegido));button.setAttribute('aria-label',d.config.nombre+' '+formatFecha(d.fecha));const label=document.createElement('span'),num=document.createElement('strong');label.textContent=d.config.nombre.slice(0,3);num.textContent=d.fecha.getDate();button.append(label,num);button.addEventListener('click',()=>{diaElegido=iso;seleccionado=null;renderBloques();dayNav.querySelector('[aria-pressed="true"]')?.focus()});dayNav.append(button)});
+      const selectedDay=dias.find(d=>isoFecha(d.fecha)===diaElegido);
+      container.replaceChildren();
+      if(selectedDay){const {fecha,config}=selectedDay,iso=isoFecha(fecha),heading=document.createElement('div'),grid=document.createElement('div');heading.className='section-label';heading.textContent=config.nombre+' · '+formatFecha(fecha);grid.className='block-grid';
+      config.horas.forEach(hora=>{const key=iso+'|'+hora,ocupado=disponibilidad.some(d=>d.diaISO===iso&&d.hora===hora&&d.ocupado===true),pasado=esPasado(fecha,hora),selected=seleccionado?.key===key&&!ocupado&&!pasado;const button=document.createElement('button');button.type='button';button.className='block'+(pasado?' past':ocupado?' taken':selected?' selected':'');button.disabled=pasado||ocupado;button.setAttribute('aria-pressed',String(selected));const time=document.createElement('div');time.className='block-time';time.textContent=hora+' – '+String(parseInt(hora)+1).padStart(2,'0')+':00';button.append(time);if(pasado||ocupado){const tag=document.createElement('div');tag.className='block-badge'+(pasado?' past':'');tag.textContent=pasado?'Ya pasó':'Reservado';button.append(tag)}button.addEventListener('click',()=>{window._sel(key,iso,hora);container.querySelector('[aria-pressed="true"]')?.focus()});grid.append(button)});
+      container.append(heading,grid)}
+      if(seleccionado&&disponibilidad.some(d=>d.diaISO===seleccionado.diaISO&&d.hora===seleccionado.hora&&d.ocupado===true))seleccionado=null;
+      document.getElementById('ac-agenda-selection').textContent=seleccionado?'Tu videollamada: '+formatFecha(new Date(seleccionado.diaISO+'T12:00:00'))+' · '+seleccionado.hora+' h (Chile).':'Selecciona un horario para tu videollamada.';
     }
 
-    window._sel = (key, iso, hora) => { seleccionado = { key, diaISO: iso, hora }; renderBloques(); };
-    window.selSemana = (n) => {
-      semanaSeleccionada = n; seleccionado = null;
-      document.querySelectorAll('.week-btn').forEach((b, i) => b.classList.toggle('active', i === n));
-      renderBloques();
-    };
+    window._sel=(key,iso,hora)=>{seleccionado={key,diaISO:iso,hora};renderBloques()};
+    window.selSemana=(n)=>{semanaSeleccionada=n;seleccionado=null;diaElegido=null;document.querySelectorAll('.week-btn').forEach((b,i)=>{b.classList.toggle('active',i===n);b.setAttribute('aria-pressed',String(i===n))});renderBloques()};
 
     function escaparHTML(valor) {
       const elemento = document.createElement("div");
@@ -1531,7 +1535,7 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
         mostrarMsg(
           "msg-docente",
           "success",
-          `Listo, ${nombre}. Agendado para el ` +
+          `Listo, ${nombre}. Solicitud de videollamada registrada para el ` +
           `${DIAS_ES[fecha.getDay()]} ` +
           `${formatFecha(fecha)} a las ` +
           `${bloqueSeleccionado.hora}.`
@@ -1575,7 +1579,7 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
       finally {
         boton.disabled = false;
         boton.textContent =
-          "✅ Confirmar agendamiento";
+          "Solicitar videollamada";
       }
     };
 
@@ -1857,6 +1861,6 @@ if(!nav){var all=document.querySelectorAll('.acx');for(var k=0;k<all.length;k++)
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var all=document.querySelectorAll('.acx');for(var k=0;k<all.length;k++){all[k].classList.remove('open');closeAll(all[k]);}}});
 })();</script>
-</body>
+<script id="ac-agenda-motion-v1">(()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const seen=new WeakSet(),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('ac-agenda-motion');e.target.addEventListener('animationend',()=>e.target.classList.remove('ac-agenda-motion'),{once:true})}}),{threshold:0});const scan=()=>document.querySelectorAll('.ac-agenda-steps,.field-wrap,.stat,.admin-row,.week-selector').forEach(el=>{if(!seen.has(el)){seen.add(el);io.observe(el)}});scan();new MutationObserver(scan).observe(document.getElementById('admin-list'),{childList:true,subtree:true})})();</script></body>
 
 </html>
