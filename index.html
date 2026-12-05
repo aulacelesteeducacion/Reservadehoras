@@ -805,6 +805,19 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
 @keyframes acAgendaEnter{from{opacity:.2;transform:translateY(13px)}to{opacity:1;transform:none}}
 @media(max-width:700px){body .ac-hero{padding:25px 0 60px}body .ac-pull{margin-top:-30px}body .ac-hero h1{font-size:clamp(29px,7vw,42px)}body .ac-hero .lead{font-size:.9rem}body .ac-pull>.container>.card{padding:16px} .ac-agenda-steps>div{flex-direction:column;text-align:center;font-size:.68rem}body .block-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){body .ac-agenda-motion{animation:none!important}body .block{transition:none}}
+</style><style id="ac-agenda-blocks-v1">
+.ac-blocks{margin:16px 0;border:1px solid #cde5ed;border-radius:16px;padding:14px;background:linear-gradient(145deg,#edf8fb,#fff)}
+.ac-blocks summary{font-weight:800;color:#17395f;cursor:pointer;padding:8px 0}
+.ac-blocks p{font-size:.82rem;color:#536b80;line-height:1.5;margin:8px 0}
+.ac-blocks-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ac-blocks-fields label{display:grid;gap:4px;color:#17395f;font-size:.8rem;font-weight:700;min-width:0}
+.ac-blocks-fields input,.ac-blocks-fields select{min-width:0;width:100%;min-height:44px;border:1px solid #c9dce6;border-radius:10px;padding:8px;background:#fff;color:#17395f;font:inherit}
+.ac-blocks-fields label:last-child{grid-column:1/-1}
+.ac-blocks .btn-primary{margin-top:10px;width:100%}
+#ac-block-list{display:grid;gap:7px;margin-top:10px;max-height:270px;overflow:auto}
+.ac-block-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #dbe7ec;border-radius:10px;background:white;padding:9px;font-size:.78rem;color:#17395f}
+.ac-block-row button{min-height:38px;border:1px solid #c9dce6;border-radius:8px;padding:6px 10px;background:#eef8fb;color:#17395f;font-weight:700;cursor:pointer}
+.ac-blocks button:disabled{opacity:.55;cursor:default}
 </style></head>
 
 <body><a class="acx-skip" href="#contenido">Saltar al contenido</a>
@@ -870,7 +883,7 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
             <span>👋 Panel de supervisión — Aula Celeste</span>
             <button class="logout-btn" onclick="cerrarSesion()">Cerrar sesión</button>
           </div>
-          <div id="msg-admin" class="msg"></div>
+          <div id="msg-admin" class="msg"></div><details class="ac-blocks" id="ac-blocks-panel"><summary>Bloquear días y horarios</summary><p>Para reuniones del colegio, vacaciones o imprevistos. No modifica tu horario semanal ni cancela citas existentes. El público solo verá el horario como no disponible.</p><div class="ac-blocks-fields"><label>Desde<input type="date" id="ac-block-from"></label><label>Hasta<input type="date" id="ac-block-to"></label><label>Horario<select id="ac-block-hour"><option value="all">Todo el día (bloques habituales)</option></select></label></div><button class="btn-primary" type="button" id="ac-block-save">Bloquear disponibilidad</button><p id="ac-block-status" role="status"></p><h3 style="font-size:.9rem;margin-top:14px">Bloqueos vigentes</h3><div id="ac-block-list"></div></details>
           <div class="stat-bar">
             <div class="stat">
               <div class="stat-num" id="stat-total">—</div>
@@ -918,7 +931,8 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
       doc,
       onSnapshot,
       serverTimestamp,
-      writeBatch
+      writeBatch,
+      runTransaction
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import {
       getAuth,
@@ -1099,7 +1113,7 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
       const selectedDay=dias.find(d=>isoFecha(d.fecha)===diaElegido);
       container.replaceChildren();
       if(selectedDay){const {fecha,config}=selectedDay,iso=isoFecha(fecha),heading=document.createElement('div'),grid=document.createElement('div');heading.className='section-label';heading.textContent=config.nombre+' · '+formatFecha(fecha);grid.className='block-grid';
-      config.horas.forEach(hora=>{const key=iso+'|'+hora,ocupado=disponibilidad.some(d=>d.diaISO===iso&&d.hora===hora&&d.ocupado===true),pasado=esPasado(fecha,hora),selected=seleccionado?.key===key&&!ocupado&&!pasado;const button=document.createElement('button');button.type='button';button.className='block'+(pasado?' past':ocupado?' taken':selected?' selected':'');button.disabled=pasado||ocupado;button.setAttribute('aria-pressed',String(selected));const time=document.createElement('div');time.className='block-time';time.textContent=hora+' – '+String(parseInt(hora)+1).padStart(2,'0')+':00';button.append(time);if(pasado||ocupado){const tag=document.createElement('div');tag.className='block-badge'+(pasado?' past':'');tag.textContent=pasado?'Ya pasó':'Reservado';button.append(tag)}button.addEventListener('click',()=>{window._sel(key,iso,hora);container.querySelector('[aria-pressed="true"]')?.focus()});grid.append(button)});
+      config.horas.forEach(hora=>{const key=iso+'|'+hora,ocupado=disponibilidad.some(d=>d.diaISO===iso&&d.hora===hora&&d.ocupado===true),pasado=esPasado(fecha,hora),selected=seleccionado?.key===key&&!ocupado&&!pasado;const button=document.createElement('button');button.type='button';button.className='block'+(pasado?' past':ocupado?' taken':selected?' selected':'');button.disabled=pasado||ocupado;button.setAttribute('aria-pressed',String(selected));const time=document.createElement('div');time.className='block-time';time.textContent=hora+' – '+String(parseInt(hora)+1).padStart(2,'0')+':00';button.append(time);if(pasado||ocupado){const tag=document.createElement('div');tag.className='block-badge'+(pasado?' past':'');tag.textContent=pasado?'Ya pasó':disponibilidad.some(d=>d.diaISO===iso&&d.hora===hora&&d.bloqueado===true)?'No disponible':'Reservado';button.append(tag)}button.addEventListener('click',()=>{window._sel(key,iso,hora);container.querySelector('[aria-pressed="true"]')?.focus()});grid.append(button)});
       container.append(heading,grid)}
       if(seleccionado&&(esPasado(new Date(seleccionado.diaISO+'T00:00:00Z'),seleccionado.hora)||disponibilidad.some(d=>d.diaISO===seleccionado.diaISO&&d.hora===seleccionado.hora&&d.ocupado===true)))seleccionado=null;
       submit.disabled=reservaEnCurso||!seleccionado;
@@ -1293,7 +1307,7 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
       (snapshot) => {
         if(snapshot.metadata.fromCache&&!disponibilidadLista)return;
         disponibilidadLista=!snapshot.metadata.fromCache;
-        if(!disponibilidadLista){renderBloques();return;}
+        if(!disponibilidadLista){renderBloques();renderBlocksAdmin();return;}
         disponibilidad = snapshot.docs.map(
           documento => ({
             id: documento.id,
@@ -1301,7 +1315,7 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
           })
         );
 
-        renderBloques();
+        renderBloques();renderBlocksAdmin();
       },
       (error) => {
         console.error(
@@ -1309,7 +1323,7 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
           error
         );
 
-        disponibilidadLista=false;renderBloques();
+        disponibilidadLista=false;renderBloques();renderBlocksAdmin();
         document.getElementById("bloques-container").textContent="No pudimos consultar los horarios. Actualiza la página.";
         mostrarMsg(
           "msg-docente",
@@ -1318,6 +1332,35 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
         );
       }
     );
+    const blockFrom=document.getElementById('ac-block-from'),blockTo=document.getElementById('ac-block-to'),blockHour=document.getElementById('ac-block-hour'),blockSave=document.getElementById('ac-block-save'),blockStatus=document.getElementById('ac-block-status'),blockList=document.getElementById('ac-block-list');
+    let blockBusy=false;
+    const blockMax=()=>{const d=new Date(ahoraChile().dia+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+365);return isoFecha(d)};
+    function setupBlockDates(){const now=ahoraChile().dia;for(const el of [blockFrom,blockTo]){el.min=now;el.max=blockMax();if(!el.value||el.value<now)el.value=now}}
+    setupBlockDates();
+    [...new Set(Object.values(HORARIOS).flatMap(d=>d.horas))].sort().forEach(h=>{const op=document.createElement('option');op.value=h;op.textContent=h+' h (Chile)';blockHour.append(op)});
+    blockFrom.addEventListener('change',()=>{if(blockTo.value<blockFrom.value)blockTo.value=blockFrom.value});
+    function renderBlocksAdmin(){
+      blockSave.disabled=!adminAutenticado||!disponibilidadLista||blockBusy;blockList.replaceChildren();
+      if(!adminAutenticado)return;
+      if(!disponibilidadLista){blockList.textContent='Esperando datos confirmados de Firebase…';return}
+      const blocks=disponibilidad.filter(d=>d.bloqueado===true&&d.ocupado===true&&d.diaISO>=ahoraChile().dia).sort((a,b)=>(a.diaISO+a.hora).localeCompare(b.diaISO+b.hora));
+      if(!blocks.length){blockList.textContent='No hay bloqueos vigentes.';return}
+      for(const d of blocks){const row=document.createElement('div');row.className='ac-block-row';const label=document.createElement('span');label.textContent=formatFecha(new Date(d.diaISO+'T00:00:00Z'))+' · '+d.hora+' h';const btn=document.createElement('button');btn.type='button';btn.textContent='Liberar';btn.disabled=blockBusy;btn.addEventListener('click',async()=>{if(!adminAutenticado||blockBusy)return;if(!confirm('¿Liberar este horario? Volverá a estar disponible para reservas.'))return;blockBusy=true;renderBlocksAdmin();try{const ref=doc(db,'disponibilidad_publica',d.id);await runTransaction(db,async tx=>{const snap=await tx.get(ref);if(snap.exists()&&snap.data().bloqueado===true)tx.delete(ref);else throw Error('El bloqueo ya no existe')});blockStatus.textContent='Horario liberado.'}catch{blockStatus.textContent='No fue posible liberar el bloqueo. Comprueba los permisos y actualiza.'}finally{blockBusy=false;renderBlocksAdmin()}});row.append(label,btn);blockList.append(row)}
+    }
+    blockSave.addEventListener('click',async()=>{
+      if(!adminAutenticado||!disponibilidadLista||blockBusy)return;
+      const from=blockFrom.value,to=blockTo.value,hour=blockHour.value,now=ahoraChile().dia;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^\d{4}-\d{2}-\d{2}$/.test(to)||from<now||to<from||to>blockMax()){blockStatus.textContent='Selecciona un intervalo válido de fechas futuras (hasta un año).';return}
+      const begin=new Date(from+'T00:00:00Z'),end=new Date(to+'T00:00:00Z');
+      if((end-begin)/86400000>30){blockStatus.textContent='Selecciona un máximo de 31 días por operación.';return}
+      const days=[];for(let d=new Date(begin);d<=end;d.setUTCDate(d.getUTCDate()+1)){const hours=(HORARIOS[d.getUTCDay()]?.horas||[]).filter(h=>(hour==='all'||h===hour)&&!esPasado(d,h));if(hours.length)days.push({date:isoFecha(d),hours})}
+      const total=days.reduce((n,d)=>n+d.hours.length,0);if(!total){blockStatus.textContent='No existen bloques habituales futuros en las fechas seleccionadas.';return}
+      if(!confirm('¿Bloquear hasta '+total+' horarios? Las reservas existentes no serán modificadas.'))return;
+      blockBusy=true;renderBlocksAdmin();blockStatus.textContent='Guardando bloqueos…';let added=0,skipped=0,failed=0;
+      for(const day of days){if(!adminAutenticado){failed+=day.hours.length;continue}try{const result=await runTransaction(db,async tx=>{const refs=day.hours.map(h=>doc(db,'disponibilidad_publica',crearIdReserva(day.date,h)));const snaps=await Promise.all(refs.map(ref=>tx.get(ref)));let created=0;snaps.forEach((snap,i)=>{if(!snap.exists()){tx.set(refs[i],{diaISO:day.date,hora:day.hours[i],ocupado:true,bloqueado:true,createdAt:serverTimestamp()});created++}});return {created,skipped:refs.length-created}});added+=result.created;skipped+=result.skipped}catch{failed+=day.hours.length}}
+      blockStatus.textContent=added+' bloqueados · '+skipped+' ya ocupados o bloqueados · '+failed+' no guardados.'+(failed?' Verifica la conexión y la publicación de las reglas de Firebase.':'');
+      blockBusy=false;renderBlocksAdmin();
+    });
     function iniciarListenerReservasPrivadas() {
       if (unsubscribeReservasPrivadas) {
         unsubscribeReservasPrivadas();
@@ -1720,7 +1763,7 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
       setTimeout(() => { el.className = 'msg'; }, 5000);
     }
     onAuthStateChanged(auth, async (user) => {
-      adminAutenticado = false;
+      adminAutenticado = false;renderBlocksAdmin();
 
       const login =
         document.getElementById("admin-login");
@@ -1783,7 +1826,7 @@ body .ac-agenda-motion{animation:acAgendaEnter .55s cubic-bezier(.18,.8,.25,1) b
           return;
         }
 
-        adminAutenticado = true;
+        adminAutenticado = true;setupBlockDates();renderBlocksAdmin();
 
         login.style.display = "none";
         panel.style.display = "block";
