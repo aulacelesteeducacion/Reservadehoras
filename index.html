@@ -779,7 +779,7 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;letter-spacing:-.025em}
 .nav-toggle{display:none!important}
 .site-header .header-inner,.ac-header-inner{flex-wrap:nowrap!important;height:76px!important;padding-top:0!important;padding-bottom:0!important}
 </style>
-<link rel="stylesheet" href="https://aulaceleste.cl/assets/site-chrome.css?v=6"><style id="ac-agenda-unified-v1">
+<link rel="stylesheet" href="https://aulaceleste.cl/assets/site-chrome.css?v=10"><style id="ac-agenda-unified-v1">
 body{--bg:#f5f9fb;--surface2:#edf7fa;--border:#dbe7ec;--text:#17395f;--text-secondary:#536b80;--accent:#17395f;--accent-hover:#176a7e;--accent-bg:#e4f4f8;--accent-text:#176a7e;--yellow:#f2c14e;background:radial-gradient(ellipse at 50% 0,#e7f6fa,transparent 55%),var(--bg)}
 body .ac-hero{padding:35px 0 80px}body .ac-hero h1{font-size:clamp(34px,5vw,55px)}body .ac-pull{margin-top:-40px}
 body .ac-pull>.container>.card{border-radius:22px;border:1px solid #dbe7ec;border-top:4px solid #54bfd9;box-shadow:0 12px 34px #17395f13}
@@ -914,9 +914,9 @@ body #bloques-container button.block:focus-visible{outline:3px solid #43a8bf;out
 <header class="ac-site-header ac-public-header"><div class="ac-container ac-header-inner">
  <a class="ac-brand" href="https://aulaceleste.cl/" aria-label="Aula Celeste, inicio"><img src="https://aulaceleste.cl/assets/logo-colibri-192.png" alt="Logo Aula Celeste" decoding="async"><span><span class="ac-brand-title">Aula Celeste</span><span class="ac-brand-sub">Educación que acompaña</span></span></a>
  <!--acx--><nav class="acx" aria-label="Navegación principal"><button type="button" class="acx-burger" aria-expanded="false" aria-label="Abrir o cerrar el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span></button><ul class="acx-list"><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Servicios<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/asesoria-portafolio-docente.html">Asesoría de portafolio<small>Acompañamiento personalizado en tu evaluación docente</small></a><a href="https://aulaceleste.cl/institucional.html">Capacitaciones y formación<small>Talleres para docentes y establecimientos</small></a><a href="https://aulaceleste.cl/nosotros.html">Quiénes somos<small>Trayectoria y forma de trabajo</small></a><a href="https://aulaceleste.cl/#solicitar">Escríbenos<small>Cuéntanos qué necesitas</small></a></div></li><li class="acx-item"><a class="acx-link" href="https://aulaceleste.cl/ensayos.html">Practicar ECEP <span class="acx-tag">Gratis</span></a></li><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Recursos<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/recursos.html">Biblioteca de guías<small>Guías gratuitas en PDF y fuentes oficiales</small></a><a href="https://aulaceleste.cl/simulador-tramos.html">Simulador de tramos <span class="acx-tag">Gratis</span><small>Calcula tu posible tramo sin dar datos</small></a><a href="https://aulaceleste.cl/guia-tramos.html">Guía de tramos<small>Reconocimiento profesional explicado simple</small></a></div></li><li class="acx-item"><a class="acx-link acx-gold" href="https://aulaceleste.cl/reservas.html">Cupos 2027</a></li><li class="acx-item acx-end"><a class="acx-link acx-outline" href="https://aulaceleste.cl/portal/">Mi Portafolio</a><a class="acx-link acx-cta" href="https://aulaceleste.cl/agenda/" aria-current="page">Agendar asesoría</a></li></ul></nav><!--/acx-->
-</div></header><section class="ac-hero"><div class="ac-container"><span class="ac-eyebrow"><i></i>Asesoría portafolio docente</span><h1>Agenda <em>Aula Celeste</em></h1><p class="lead">Solicita una videollamada por Google Meet, sin costo de solicitud. Confirmaremos por WhatsApp.</p></div></section></div>
+</div></header><section class="ac-hero"><div class="ac-container"><span class="ac-eyebrow"><i></i>Asesoría portafolio docente</span><h1>Agenda <em>Aula Celeste</em></h1><p class="lead">Elige un horario para conversar por Google Meet. Solicitar la hora es gratis y te confirmaremos por WhatsApp.</p></div></section></div>
 
-  <div class="ac-pull">
+  <div class="ac-pull" id="contenido" tabindex="-1">
   <div class="container">
     <div class="card">
       <h2 id="agenda-view-heading" class="agenda-view-heading" tabindex="-1">Elige tu horario</h2>
@@ -925,8 +925,8 @@ body #bloques-container button.block:focus-visible{outline:3px solid #43a8bf;out
       <div id="view-docente" class="view active">
         <div id="msg-docente" class="msg"></div>
         <div class="ac-agenda-steps" aria-label="Pasos para agendar"><div><b>1</b> Elige día</div><div><b>2</b> Elige hora</div><div><b>3</b> Tus datos</div></div><div class="week-selector">
-          <button class="week-btn active" id="wb-0" onclick="selSemana(0)">⭐ Esta semana</button>
-          <button class="week-btn" id="wb-1" onclick="selSemana(1)">📆 Próxima semana</button>
+          <button class="week-btn active" id="wb-0" onclick="selSemana(0)">Esta semana</button>
+          <button class="week-btn" id="wb-1" onclick="selSemana(1)">Próxima semana</button>
         </div>
         <div id="ac-agenda-days" role="group" aria-label="Días disponibles" hidden></div><div id="bloques-container">
           <div class="loading">Cargando bloques disponibles...</div>
