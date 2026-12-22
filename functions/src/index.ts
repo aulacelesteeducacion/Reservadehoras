@@ -435,3 +435,44 @@ export const cancelarReserva = onCall(
     }
   },
 );
+// Aviso exclusivamente al equipo Aula Celeste, después de crear la cita privada.
+// Requiere configurar RESEND_API_KEY y un remitente autorizado en Firebase antes de desplegar.
+import {onDocumentCreated} from "firebase-functions/v2/firestore";
+import {defineSecret,defineString} from "firebase-functions/params";
+const agendaResendKey = defineSecret("RESEND_API_KEY");
+const agendaResendFrom = defineString("RESEND_FROM", {
+  default: "Aula Celeste <onboarding@resend.dev>",
+});
+export const avisarNuevaCita = onDocumentCreated({
+  document: "reservas_privadas/{reservaId}",
+  region: REGION,
+  secrets: [agendaResendKey],
+  retry: false,
+}, async (event) => {
+  const data = event.data?.data();
+  if (!data || !/^\d{4}-\d{2}-\d{2}$/.test(String(data.diaISO)) ||
+      !/^\d{2}:\d{2}$/.test(String(data.hora))) return;
+  try {
+    const result = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + agendaResendKey.value(),
+        "Content-Type": "application/json",
+        "Idempotency-Key": "agenda-cita-" + event.id,
+      },
+      body: JSON.stringify({
+        from: agendaResendFrom.value(),
+        to: ["aulaceleste.educacion@gmail.com"],
+        subject: "Nueva solicitud de videollamada · Aula Celeste",
+        text: "Nueva cita para " + data.diaISO + ", " + data.hora +
+          " (Chile continental). Consulta la ficha desde https://aulaceleste.cl/agenda/.",
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!result.ok) logger.warn("Notificación de agenda no enviada", {
+      status: result.status,
+    });
+  } catch {
+    logger.warn("Notificación de agenda no disponible");
+  }
+});
